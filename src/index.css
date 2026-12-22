@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/* Mode fosc controlat per la classe .dark a <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/*
+ * Paleta categòrica dels gràfics (ordre fix, validat per a daltonisme).
+ * Cada segment del barem té el seu color, el mateix a tota l'app.
+ */
+:root {
+  --viz-surface: #ffffff;
+  --viz-ex1: #257de0;
+  --viz-ex2: #f47230;
+  --viz-experience: #00b894;
+  --viz-training: #f2a600;
+  --viz-catalan: #ee7fac;
+  --viz-actic: #008a17;
+  --viz-others: #6a4ce2;
+  --viz-grid: #e7e7e7;
+  --viz-band: rgba(10, 172, 35, 0.12);
+  --viz-band-edge: #0aac23;
+}
+
+.dark {
+  --viz-surface: #0f172a;
+  --viz-ex1: #338ced;
+  --viz-ex2: #e76624;
+  --viz-experience: #00a888;
+  --viz-training: #d28e05;
+  --viz-catalan: #e24d8b;
+  --viz-actic: #0aac23;
+  --viz-others: #9887ef;
+  --viz-grid: #334155;
+  --viz-band: rgba(10, 172, 35, 0.16);
+  --viz-band-edge: #53c556;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+}
+
+/* ---------- Targeta 3D de les flashcards ---------- */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+}
+
+/* ---------- Range slider ---------- */
+input[type='range'].range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--range-fill, #4f46e5) 0%,
+    var(--range-fill, #4f46e5) var(--range-pct, 0%),
+    var(--range-track, #e2e8f0) var(--range-pct, 0%),
+    var(--range-track, #e2e8f0) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.dark input[type='range'].range {
+  --range-track: #334155;
+}
+input[type='range'].range:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+input[type='range'].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--range-fill, #4f46e5);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+input[type='range'].range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--range-fill, #4f46e5);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+input[type='range'].range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(79, 70, 229, 0.4);
+  outline-offset: 2px;
+}

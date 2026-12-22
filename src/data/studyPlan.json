@@ -1,0 +1,293 @@
+{
+  "targetHoursPerWeek": 5,
+  "meritsPlan": {
+    "courses": [
+      { "id": "C1", "title": "Protecció de dades personals (RGPD i LO 3/2018)", "hours": 75, "targetMonth": 1, "relatedTopics": ["T3", "E7"], "status": "pendent" },
+      { "id": "C2", "title": "L'Administració Electrònica (RD 203/2021)", "hours": 75, "targetMonth": 2, "relatedTopics": ["T11"], "status": "pendent" },
+      { "id": "C3", "title": "Curs bàsic de Prevenció de Riscos Laborals", "hours": 60, "targetMonth": 3, "relatedTopics": ["T7"], "status": "pendent" },
+      { "id": "C4", "title": "Estatut Bàsic de l'Empleat Públic (EBEP)", "hours": 50, "targetMonth": 4, "relatedTopics": ["T5"], "status": "pendent" },
+      { "id": "C5", "title": "Igualtat d'oportunitats entre dones i homes", "hours": 35, "targetMonth": 5, "relatedTopics": ["T8"], "status": "pendent" },
+      { "id": "C6", "title": "Microcurs: Prevenció de l'assetjament sexual laboral", "hours": 5, "targetMonth": 5, "relatedTopics": ["T7"], "status": "pendent" }
+    ],
+    "actic": { "targetMonth": 3, "targetLevel": "avancat", "status": "pendent" },
+    "catalan": { "level": "C1", "status": "acreditat" }
+  },
+  "months": [
+    {
+      "month": 1,
+      "title": "Mes 1: Arrencada i bloc sanitari-legal",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Tema 3 (RGPD) + Específic 3 (BBDD)",
+          "tasks": [
+            { "id": "W1-1", "label": "Diagnòstic transversal: 20 preguntes Tema 3 (RGPD i drets)", "hours": 1, "topicIds": ["T3"] },
+            { "id": "W1-2", "label": "Consolidació Tema 3 + repàs Document d'Errors", "hours": 1, "topicIds": ["T3"] },
+            { "id": "W1-3", "label": "Bloc específic: Test Específic 3 (Model relacional i SQL)", "hours": 1, "topicIds": ["E3"] },
+            { "id": "W1-4", "label": "Simulacre acumulat (T3 + E3) + correcció", "hours": 2, "topicIds": ["T3", "E3"] }
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Tema 2 (ICS) + Específic 3 (Big Data)",
+          "tasks": [
+            { "id": "W2-1", "label": "Diagnòstic transversal: 20 preguntes Tema 2 (L'ICS)", "hours": 1, "topicIds": ["T2"] },
+            { "id": "W2-2", "label": "Consolidació Tema 2 + flashcards T2/T3", "hours": 1, "topicIds": ["T2", "T3"] },
+            { "id": "W2-3", "label": "Bloc específic: Test Específic 3 (Big Data i analítica)", "hours": 1, "topicIds": ["E3"] },
+            { "id": "W2-4", "label": "Simulacre acumulat (T2, T3, E3) + correcció", "hours": 2, "topicIds": ["T2", "T3", "E3"] }
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Tema 1 (LOSC/SISCAT) + Específic 1 (SO)",
+          "tasks": [
+            { "id": "W3-1", "label": "Diagnòstic transversal: 20 preguntes Tema 1 (LOSC i SISCAT)", "hours": 1, "topicIds": ["T1"] },
+            { "id": "W3-2", "label": "Consolidació Tema 1 + Document d'Errors", "hours": 1, "topicIds": ["T1"] },
+            { "id": "W3-3", "label": "Bloc específic: Test Específic 1 (Sistemes operatius: processos)", "hours": 1, "topicIds": ["E1"] },
+            { "id": "W3-4", "label": "Simulacre acumulat (T1–T3, E1, E3) + correcció", "hours": 2, "topicIds": ["T1", "T2", "T3", "E1", "E3"] }
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Tancament Mes 1 + Específic 1 (Memòria i E/S)",
+          "tasks": [
+            { "id": "W4-1", "label": "Test creuat Temes 1, 2 i 3 (30 preguntes)", "hours": 1, "topicIds": ["T1", "T2", "T3"] },
+            { "id": "W4-2", "label": "Repàs Document d'Errors + flashcards T1–T3", "hours": 1, "topicIds": ["T1", "T2", "T3"] },
+            { "id": "W4-3", "label": "Bloc específic: Test Específic 1 (Memòria i E/S)", "hours": 1, "topicIds": ["E1"] },
+            { "id": "W4-4", "label": "Simulacre mensual complet (50 preguntes cronometrades)", "hours": 2, "topicIds": ["T1", "T2", "T3", "E1", "E3"] }
+          ]
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "title": "Mes 2: Normativa laboral i Xarxes",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Tema 4 (Estatut marc I) + Específic 2 (Xarxes IP)",
+          "tasks": [
+            { "id": "W5-1", "label": "Diagnòstic transversal: Tema 4 (Drets, deures i classificació)", "hours": 1, "topicIds": ["T4"] },
+            { "id": "W5-2", "label": "Consolidació Tema 4 (Part 1) + flashcards", "hours": 1, "topicIds": ["T4"] },
+            { "id": "W5-3", "label": "Bloc específic: Test Específic 2 (IP, subxarxes i LAN)", "hours": 1, "topicIds": ["E2"] },
+            { "id": "W5-4", "label": "Simulacre acumulat (T1–T4, E2)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "E2"] }
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Tema 4 (Estatut marc II) + Específic 2 (TCP i aplicacions)",
+          "tasks": [
+            { "id": "W6-1", "label": "Diagnòstic transversal: Tema 4 (Retribucions i incompatibilitats)", "hours": 1, "topicIds": ["T4"] },
+            { "id": "W6-2", "label": "Consolidació completa Tema 4 + Document d'Errors", "hours": 1, "topicIds": ["T4"] },
+            { "id": "W6-3", "label": "Bloc específic: Test Específic 2 (TCP, DNS, HTTP/HTTPS)", "hours": 1, "topicIds": ["E2"] },
+            { "id": "W6-4", "label": "Simulacre acumulat (T1–T4, E1–E3)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "E1", "E2", "E3"] }
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Tema 5 (EBEP i III Acord) + Específic 4 (Programació)",
+          "tasks": [
+            { "id": "W7-1", "label": "Diagnòstic transversal: Tema 5 (EBEP i codi de conducta)", "hours": 1, "topicIds": ["T5"] },
+            { "id": "W7-2", "label": "Consolidació Tema 5 (III Acord ICS) + flashcards", "hours": 1, "topicIds": ["T5"] },
+            { "id": "W7-3", "label": "Bloc específic: Test Específic 4 (Algorismes, bucles i cerques)", "hours": 1, "topicIds": ["E4"] },
+            { "id": "W7-4", "label": "Simulacre acumulat (T4–T5 + repàs E4)", "hours": 2, "topicIds": ["T4", "T5", "E4"] }
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Tancament Mes 2 + Específic 4 (Recursivitat i ordenació)",
+          "tasks": [
+            { "id": "W8-1", "label": "Test creuat Temes 4 i 5 (30 preguntes)", "hours": 1, "topicIds": ["T4", "T5"] },
+            { "id": "W8-2", "label": "Repàs Document d'Errors T1–T5", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5"] },
+            { "id": "W8-3", "label": "Bloc específic: Test Específic 4 (Recursivitat, taules i ordenació)", "hours": 1, "topicIds": ["E4"] },
+            { "id": "W8-4", "label": "Simulacre mensual (50 preguntes T1–T5 + E1–E4)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "E1", "E2", "E3", "E4"] }
+          ]
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "title": "Mes 3: Carrera, PRL, Igualtat i Ciberseguretat",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Tema 6 (Carrera i DPO) + Específic 7 (ENS)",
+          "tasks": [
+            { "id": "W9-1", "label": "Diagnòstic transversal: Tema 6 (Carrera professional i DPO)", "hours": 1, "topicIds": ["T6"] },
+            { "id": "W9-2", "label": "Consolidació Tema 6 + flashcards", "hours": 1, "topicIds": ["T6"] },
+            { "id": "W9-3", "label": "Bloc específic: Test Específic 7 (Esquema Nacional de Seguretat)", "hours": 1, "topicIds": ["E7"] },
+            { "id": "W9-4", "label": "Simulacre acumulat (T1–T6, E7)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "E7"] }
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Tema 7 (PRL i Assetjament) + Específic 7 (ACC i APDCAT)",
+          "tasks": [
+            { "id": "W10-1", "label": "Diagnòstic transversal: Tema 7 (PRL i protocol assetjament)", "hours": 1, "topicIds": ["T7"] },
+            { "id": "W10-2", "label": "Consolidació Tema 7 + Document d'Errors", "hours": 1, "topicIds": ["T7"] },
+            { "id": "W10-3", "label": "Bloc específic: Test Específic 7 (ACC, APDCAT i RGPD tècnic)", "hours": 1, "topicIds": ["E7"] },
+            { "id": "W10-4", "label": "Simulacre acumulat (T6–T7, E7)", "hours": 2, "topicIds": ["T6", "T7", "E7"] }
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Tema 8 (Igualtat) + Específic 5 (Distribuïdes)",
+          "tasks": [
+            { "id": "W11-1", "label": "Diagnòstic transversal: Tema 8 (Llei 17/2015, 5/2008 i II Pla ICS)", "hours": 1, "topicIds": ["T8"] },
+            { "id": "W11-2", "label": "Consolidació Tema 8 + flashcards", "hours": 1, "topicIds": ["T8"] },
+            { "id": "W11-3", "label": "Bloc específic: Test Específic 5 (Aplicacions distribuïdes i multimèdia)", "hours": 1, "topicIds": ["E5"] },
+            { "id": "W11-4", "label": "Simulacre acumulat (T1–T8, E5, E7)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "E5", "E7"] }
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Equinoxi del pla (Control meitat de temari)",
+          "tasks": [
+            { "id": "W12-1", "label": "Test exclusiu del Document d'Errors (T1–T8)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"] },
+            { "id": "W12-2", "label": "Reforç dels 2 temes amb menys del 70% d'encerts", "hours": 1, "topicIds": ["T4", "T5"] },
+            { "id": "W12-3", "label": "Bloc específic: Test Específic 5 (Protocols sanitaris HL7/FHIR/DICOM)", "hours": 1, "topicIds": ["E5"] },
+            { "id": "W12-4", "label": "Simulacre de meitat de pla (60 preguntes)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "E1", "E2", "E3", "E4", "E5", "E7"] }
+          ]
+        }
+      ]
+    },
+    {
+      "month": 4,
+      "title": "Mes 4: Tancament 1a volta i Sistemes Sanitaris",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Tema 9 (Bioètica) + Específic 6 (Sistemes SISCAT I)",
+          "tasks": [
+            { "id": "W13-1", "label": "Diagnòstic transversal: Tema 9 (Bioètica i secret professional)", "hours": 1, "topicIds": ["T9"] },
+            { "id": "W13-2", "label": "Consolidació Tema 9 + flashcards", "hours": 1, "topicIds": ["T9"] },
+            { "id": "W13-3", "label": "Bloc específic: Test Específic 6 (Governança i ECAP/Hospitalària)", "hours": 1, "topicIds": ["E6"] },
+            { "id": "W13-4", "label": "Simulacre acumulat (T9 + E6 + repàs general)", "hours": 2, "topicIds": ["T9", "E6"] }
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Tema 10 (Qualitat PDCA) + Específic 6 (Sistemes SISCAT II)",
+          "tasks": [
+            { "id": "W14-1", "label": "Diagnòstic transversal: Tema 10 (Qualitat, PDCA, Ishikawa)", "hours": 1, "topicIds": ["T10"] },
+            { "id": "W14-2", "label": "Consolidació Tema 10 + Document d'Errors", "hours": 1, "topicIds": ["T10"] },
+            { "id": "W14-3", "label": "Bloc específic: Test Específic 6 (Farmàcia, crítics, salut mental, HC3)", "hours": 1, "topicIds": ["E6"] },
+            { "id": "W14-4", "label": "Simulacre acumulat (T9–T10, E5–E6)", "hours": 2, "topicIds": ["T9", "T10", "E5", "E6"] }
+          ]
+        },
+        {
+          "week": 15,
+          "focus": "Tema 11 (Ofimàtica i Admin. Electrònica)",
+          "tasks": [
+            { "id": "W15-1", "label": "Diagnòstic transversal: Tema 11 (Ofimàtica i administració electrònica)", "hours": 1, "topicIds": ["T11"] },
+            { "id": "W15-2", "label": "Consolidació Tema 11 + flashcards", "hours": 1, "topicIds": ["T11"] },
+            { "id": "W15-3", "label": "Bloc específic: Test barrejat dels 7 temes específics (E1–E7)", "hours": 1, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W15-4", "label": "Simulacre acumulat complet 1a volta", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] }
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Test complet dels 18 temes oficials",
+          "tasks": [
+            { "id": "W16-1", "label": "Repàs Document d'Errors (Transversal)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W16-2", "label": "Repàs Document d'Errors (Específic)", "hours": 1, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W16-3", "label": "Flashcards de xifres, articles i sigles clau", "hours": 1, "topicIds": ["T3", "T4", "T5", "E6", "E7"] },
+            { "id": "W16-4", "label": "Simulacre oficial complet (60 preguntes T1–T11 + E1–E7)", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "title": "Mes 5: 2a volta creuada, Supòsits pràctics i 300 h fetes",
+      "weeks": [
+        {
+          "week": 17,
+          "focus": "Tests creuats + Supòsit pràctic 1 (BBDD/SQL)",
+          "tasks": [
+            { "id": "W17-1", "label": "Test barrejat 40 preguntes (T1–T11)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W17-2", "label": "Neteja d'errors recurrents + flashcards", "hours": 1, "topicIds": ["T4", "T5", "T7", "T8"] },
+            { "id": "W17-3", "label": "Pràctica Exercici 2: Supòsit de BBDD i SQL (E3)", "hours": 1, "topicIds": ["E3"] },
+            { "id": "W17-4", "label": "Simulacre combinat + correcció detallada", "hours": 2, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        },
+        {
+          "week": 18,
+          "focus": "Tests creuats + Supòsit pràctic 2 (Xarxes i SO)",
+          "tasks": [
+            { "id": "W18-1", "label": "Test barrejat 40 preguntes (T1–T11)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W18-2", "label": "Neteja d'errors recurrents", "hours": 1, "topicIds": ["T1", "T2", "T3"] },
+            { "id": "W18-3", "label": "Pràctica Exercici 2: Supòsit de Xarxes i SO (E1, E2)", "hours": 1, "topicIds": ["E1", "E2"] },
+            { "id": "W18-4", "label": "Simulacre combinat + correcció detallada", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "E1", "E2"] }
+          ]
+        },
+        {
+          "week": 19,
+          "focus": "Tests creuats + Supòsit pràctic 3 (Programació i Distribuïdes)",
+          "tasks": [
+            { "id": "W19-1", "label": "Test barrejat 40 preguntes (T1–T11)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W19-2", "label": "Neteja d'errors recurrents", "hours": 1, "topicIds": ["T6", "T7", "T8", "T9"] },
+            { "id": "W19-3", "label": "Pràctica Exercici 2: Supòsit d'algorísmia i protocols sanitaris (E4, E5)", "hours": 1, "topicIds": ["E4", "E5"] },
+            { "id": "W19-4", "label": "Simulacre combinat + correcció detallada", "hours": 2, "topicIds": ["E4", "E5", "E6", "E7"] }
+          ]
+        },
+        {
+          "week": 20,
+          "focus": "Tancament 300 h de cursos + Supòsit 4 (SISCAT/ENS)",
+          "tasks": [
+            { "id": "W20-1", "label": "Test barrejat 40 preguntes (T1–T11)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W20-2", "label": "Verificació final de les 300 hores de cursos acabades", "hours": 1, "topicIds": ["T3", "T5", "T7", "T8", "T11"] },
+            { "id": "W20-3", "label": "Pràctica Exercici 2: Supòsit de Ciberseguretat/ENS i SISCAT (E6, E7)", "hours": 1, "topicIds": ["E6", "E7"] },
+            { "id": "W20-4", "label": "Simulacre complet 2a volta", "hours": 2, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "title": "Mes 6: Mode examen real i revisió de diplomes",
+      "weeks": [
+        {
+          "week": 21,
+          "focus": "Simulacre complet 1 (Exercici 1)",
+          "tasks": [
+            { "id": "W21-1", "label": "Simulacre cronometrat Exercici 1 (Test coneixements)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W21-2", "label": "Correcció a fons i càlcul de nota sobre 50", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5"] },
+            { "id": "W21-3", "label": "Test exclusiu del Document d'Errors", "hours": 1, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W21-4", "label": "Simulacre cronometrat Exercici 2 (Supòsits pràctics) + correcció", "hours": 2, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        },
+        {
+          "week": 22,
+          "focus": "Simulacre complet 2 (Ritme i gestió de penalització)",
+          "tasks": [
+            { "id": "W22-1", "label": "Simulacre cronometrat Exercici 1 amb penalització", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W22-2", "label": "Correcció i ajust d'estratègia (quan arriscar o deixar en blanc)", "hours": 1, "topicIds": ["T4", "T5", "T7", "T8"] },
+            { "id": "W22-3", "label": "Flashcards de tots els temes marcats com a 'No la sé'", "hours": 1, "topicIds": ["E5", "E6", "E7"] },
+            { "id": "W22-4", "label": "Simulacre cronometrat Exercici 2 + correcció", "hours": 2, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        },
+        {
+          "week": 23,
+          "focus": "Setmana de neteja total d'errors",
+          "tasks": [
+            { "id": "W23-1", "label": "Test 100% Document d'Errors (Transversal)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11"] },
+            { "id": "W23-2", "label": "Test 100% Document d'Errors (Específic)", "hours": 1, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W23-3", "label": "Repàs ràpid de xifres, lleis i protocols sanitaris", "hours": 1, "topicIds": ["T3", "T4", "E5", "E6", "E7"] },
+            { "id": "W23-4", "label": "Revisió carpeta PDF de mèrits (DAW, C1, ACTIC, 6 diplomes 300 h)", "hours": 2, "topicIds": ["T11"] }
+          ]
+        },
+        {
+          "week": 24,
+          "focus": "Prova general final (Objectiu 75–85+ / 100)",
+          "tasks": [
+            { "id": "W24-1", "label": "Repàs lleuger de flashcards clau", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5"] },
+            { "id": "W24-2", "label": "Repàs lleuger de flashcards tècniques", "hours": 1, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W24-3", "label": "Simulacre final Exercici 1 (objectiu >= 40/50)", "hours": 1, "topicIds": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "E1", "E2", "E3", "E4", "E5", "E6", "E7"] },
+            { "id": "W24-4", "label": "Simulacre final Exercici 2 (objectiu >= 40/50) + balanç final", "hours": 2, "topicIds": ["E1", "E2", "E3", "E4", "E5", "E6", "E7"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

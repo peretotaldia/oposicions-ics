@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T1",
+    "code": "Tema 1",
+    "block": "transversal",
+    "title": "Llei d'ordenació sanitària de Catalunya (LOSC), SISCAT i Pla de salut",
+    "description": "La Llei d'ordenació sanitària de Catalunya. El sistema sanitari integral d'utilització pública de Catalunya (SISCAT): disposicions comunes. El Pla de salut de Catalunya: principis generals."
+  },
+  {
+    "id": "T2",
+    "code": "Tema 2",
+    "block": "transversal",
+    "title": "L'Institut Català de la Salut (ICS): organització i estatuts",
+    "description": "L'empresa pública ICS. Missió, visió i valors. Règim jurídic, objectius, funcions i principis de gestió. Organització, Estatuts i competències de l'ICS."
+  },
+  {
+    "id": "T3",
+    "code": "Tema 3",
+    "block": "transversal",
+    "title": "Drets i deures en salut, LOPDGDD i RGPD",
+    "description": "Dret d'informació sanitària, intimitat i confidencialitat del pacient. LO 3/2018 (LOPDGDD), principis, drets ARSOPOL, delegat de protecció de dades i RGPD."
+  },
+  {
+    "id": "T4",
+    "code": "Tema 4",
+    "block": "transversal",
+    "title": "Estatut marc del personal estatutari dels serveis de salut",
+    "description": "Objecte, àmbit d'aplicació, drets i deures, adquisició i pèrdua de la condició de personal estatutari, actualització de coneixements, retribucions i incompatibilitats."
+  },
+  {
+    "id": "T5",
+    "code": "Tema 5",
+    "block": "transversal",
+    "title": "EBEP i III Acord de condicions de treball de l'ICS",
+    "description": "Estatut bàsic de l'empleat públic (objecte, àmbit, codi de conducta) i III Acord de la Mesa Sectorial de Negociació de Sanitat sobre condicions de treball a l'ICS."
+  },
+  {
+    "id": "T6",
+    "code": "Tema 6",
+    "block": "transversal",
+    "title": "Incentivació i promoció: carrera professional i DPO",
+    "description": "Sistemes d'incentivació i promoció professionals: la carrera professional, la direcció per objectius (DPO) i la retribució variable."
+  },
+  {
+    "id": "T7",
+    "code": "Tema 7",
+    "block": "transversal",
+    "title": "Prevenció de riscos laborals (PRL) i protocol d'assetjament",
+    "description": "Llei de PRL, reglament dels serveis de prevenció, organització de recursos preventius i Protocol per a la prevenció, detecció i actuació davant l'assetjament sexual i per raó de sexe."
+  },
+  {
+    "id": "T8",
+    "code": "Tema 8",
+    "block": "transversal",
+    "title": "Igualtat efectiva, violència masclista i II Pla d'Igualtat ICS",
+    "description": "Llei 17/2015 d'igualtat efectiva de dones i homes, Llei 5/2008 i Llei 17/2020 contra la violència masclista, i II Pla d'Igualtat de l'ICS."
+  },
+  {
+    "id": "T9",
+    "code": "Tema 9",
+    "block": "transversal",
+    "title": "Bioètica i secret professional",
+    "description": "Principis generals de la bioètica. El secret professional: concepte i regulació jurídica."
+  },
+  {
+    "id": "T10",
+    "code": "Tema 10",
+    "block": "transversal",
+    "title": "Qualitat, cicle PDCA i resolució de problemes",
+    "description": "Concepte de qualitat tècnica i qualitat percebuda. Cicle de millora contínua PDCA (planificar, implantar, avaluar, activar) i diagrama causa-efecte."
+  },
+  {
+    "id": "T11",
+    "code": "Tema 11",
+    "block": "transversal",
+    "title": "Ofimàtica i administració electrònica",
+    "description": "Ofimàtica, intranet, Internet, correu electrònic i administració electrònica."
+  },
+  {
+    "id": "E1",
+    "code": "Específic 1",
+    "block": "especific",
+    "title": "Sistemes operatius",
+    "description": "Introducció, gestió de processos, gestió de memòria i gestió d'entrada/sortida."
+  },
+  {
+    "id": "E2",
+    "code": "Específic 2",
+    "block": "especific",
+    "title": "Xarxa de computadors",
+    "description": "Xarxes IP, protocol TCP, LAN i aplicacions en xarxa."
+  },
+  {
+    "id": "E3",
+    "code": "Específic 3",
+    "block": "especific",
+    "title": "Bases de dades, Big Data i analítica de dades",
+    "description": "Model relacional, SQL, disseny i normalització, Big Data i analítica de dades."
+  },
+  {
+    "id": "E4",
+    "code": "Específic 4",
+    "block": "especific",
+    "title": "Fonaments de programació i algorísmia",
+    "description": "Algorisme, programa, variable, expressió, tipus de dades, bucles for/while, recorreguts i cerques, accions i funcions, recursivitat, taules, tuples i algorismes d'ordenació."
+  },
+  {
+    "id": "E5",
+    "code": "Específic 5",
+    "block": "especific",
+    "title": "Aplicacions distribuïdes, multimèdia i protocols sanitaris",
+    "description": "Disseny d'aplicacions distribuïdes, representació i transmissió de continguts multimèdia, i protocols de comunicació entre aplicacions a l'àmbit sanitari (HL7, FHIR, DICOM)."
+  },
+  {
+    "id": "E6",
+    "code": "Específic 6",
+    "block": "especific",
+    "title": "Sistemes d'informació a l'àmbit sanitari català",
+    "description": "Conceptes bàsics i governança dels sistemes d'informació a Catalunya (atenció primària, hospitalària, infermeria, farmàcia, crítics, salut mental, sociosanitari)."
+  },
+  {
+    "id": "E7",
+    "code": "Específic 7",
+    "block": "especific",
+    "title": "Ciberseguretat i protecció de dades",
+    "description": "Esquema Nacional de Seguretat (ENS), RGPD, Agència de Ciberseguretat de Catalunya i Autoritat/Agència Catalana de Protecció de Dades (APDCAT)."
+  }
+]

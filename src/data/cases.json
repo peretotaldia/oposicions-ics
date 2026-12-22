@@ -1,0 +1,414 @@
+[
+  {
+    "id": "SP-01",
+    "title": "Integració d'un nou sistema de crítics amb l'Historial Electrònic de Salut",
+    "topicIds": ["E5", "E6", "E7"],
+    "minutes": 45,
+    "context": "Un hospital de l'ICS implanta un nou sistema departamental per a la unitat de cures intensives. El sistema ha d'obtenir les dades demogràfiques del pacient, publicar les constants i els resultats clínics perquè altres sistemes els puguin consumir, i mostrar-se integrat dins de l'estació clínica del professional. S'ha de desplegar seguint els principis d'arquitectura del Pla director de SI del SISCAT (PDSIS).",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Indica quina modalitat d'interoperabilitat del PDSIS faries servir per a cada necessitat (consultar el pacient, publicar resultats, integrar la interfície) i justifica-ho.",
+        "points": 3,
+        "modelAnswer": "• Consulta de dades del pacient: modalitat síncrona, amb una API REST sobre https i JSON contra el Mestre de Pacients (MPI) del HES, que segueix FHIR R4 (recurs Patient).\n• Publicació de constants i resultats: modalitat asíncrona orientada a esdeveniments, publicant a un tema de l'EventHub del CTTI (Kafka) amb l'esquema registrat al Schema Registry. Els consumidors se subscriuen sense acoblar-se al productor.\n• Integració a l'estació clínica: modalitat microfrontal (SPA) incrustada a l'aplicació amfitriona, complint-ne els requisits de seguretat, disseny i accessibilitat.\n• Justificació: cada domini funcional exposa les seves dades per interfícies estàndard (FHIR/openEHR) i no comparteix base de dades amb altres dominis.",
+        "keyPoints": [
+          "Síncrona: API REST https/JSON amb FHIR (Patient) contra l'MPI",
+          "Asíncrona: publicació d'esdeveniments a EventHub (Kafka) amb Schema Registry",
+          "Microfrontal (SPA) per integrar-se a l'estació clínica",
+          "Desacoblament: base de dades pròpia per domini, sense compartir lògica per BD"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Quins estàndards i quins recursos o missatges concrets utilitzaries per a les dades del pacient i les observacions clíniques? Si l'hospital només suporta HL7 v2, quins missatges esperaries?",
+        "points": 2,
+        "modelAnswer": "• FHIR R4: recurs Patient per a la demografia; Observation per a constants i resultats (codificats amb LOINC o SNOMED CT); Encounter per a l'episodi d'ingrés.\n• Emmagatzematge clínic persistent: CDR openEHR del HES.\n• Si el sistema origen només suporta HL7 v2: missatges ADT (A01 ingrés, A03 alta, A08 actualització de dades) amb segments MSH, PID i PV1, i ORU^R01 per als resultats (segments OBR/OBX), transportats amb MLLP sobre TCP. Caldria un motor d'integració que els transformi a FHIR.",
+        "keyPoints": [
+          "FHIR Patient i Observation (i Encounter)",
+          "Terminologies estàndard (LOINC / SNOMED CT)",
+          "HL7 v2: ADT A01/A03/A08 i ORU^R01 amb segments MSH, PID, OBX",
+          "Transformació v2 → FHIR amb un motor d'integració"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Descriu el model de seguretat i d'auditoria que aplicaries.",
+        "points": 3,
+        "modelAnswer": "• Estratègia Zero Trust: cap connexió és de confiança per defecte; verificar sempre, mínim privilegi i validació del context.\n• Serveis síncrons: autenticació OpenID Connect amb tokens de la Plataforma de Seguretat (PDS) del HES, integrada amb GICAR; autorització RBAC o ABAC.\n• EventHub: autenticació mútua TLS (mTLS) amb certificats de client i autorització RBAC per tema. L'adhesió de nous clients es demana a l'Oficina eSalut.\n• Auditoria: registres ATNA en format FHIR AuditEvent publicats a EventHub i persistits en una base de dades no relacional, segons els requisits de l'Agència de Ciberseguretat.\n• Secrets fora de la imatge, xifratge en trànsit i compliment de l'ENS i del RGPD (dades de salut = categoria especial).",
+        "keyPoints": [
+          "Zero Trust i mínim privilegi",
+          "OIDC amb la PDS (GICAR) i RBAC/ABAC",
+          "mTLS amb certificats de client per a EventHub",
+          "Auditoria ATNA amb FHIR AuditEvent publicada a EventHub",
+          "ENS + RGPD (dades de salut, categoria especial)"
+        ]
+      },
+      {
+        "id": "d",
+        "prompt": "Com garantiries l'alta disponibilitat, l'observabilitat i el desplegament del nou sistema?",
+        "points": 2,
+        "modelAnswer": "• Microserveis stateless en Kubernetes amb més d'una rèplica (Pod), escalat horitzontal i, preferiblement, actiu-actiu en dos CPD; si no és possible, recuperació del CPD principal en menys d'1 hora.\n• Sondes readiness i liveness; mètriques en format Prometheus (Micrometer/Actuator) no exposades fora del clúster; panells a Grafana; logs només per la sortida de consola recollits per FluentD a ElasticSearch/Kibana.\n• CI/CD amb el SIC 3.0: el mateix artefacte passa per INT, PRE i PRO; infraestructura com a codi; desplegament com a mínim rolling update, amb feature toggles; màxim 1 hora de commit a producció.",
+        "keyPoints": [
+          "Diverses rèpliques, stateless, actiu-actiu o recuperació < 1 h",
+          "Readiness/liveness, mètriques Prometheus i logs per consola",
+          "CI/CD amb SIC: mateix artefacte INT → PRE → PRO",
+          "Rolling update i feature toggles"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-02",
+    "title": "Pla d'adreçament i segmentació de la xarxa d'un nou CAP",
+    "topicIds": ["E2", "E7"],
+    "minutes": 40,
+    "context": "Es construeix un nou centre d'atenció primària. Telecomunicacions us assigna el bloc 172.20.40.0/23. Cal crear les VLAN següents: estacions clíniques (200 equips), telefonia IP (100 terminals), administració (50 equips), Wi-Fi de convidats (25 dispositius) i servidors i impressores (20 dispositius).",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Fes el repartiment del bloc amb màscares de longitud variable (VLSM). Per a cada VLAN indica xarxa, màscara, rang d'hosts i adreça de difusió.",
+        "points": 4,
+        "modelAnswer": "S'assigna de més gran a més petit (172.20.40.0/23 = 512 adreces):\n• Clínica (200): 172.20.40.0/24 · hosts .40.1–.40.254 · difusió 172.20.40.255.\n• Telefonia (100): 172.20.41.0/25 · hosts .41.1–.41.126 · difusió 172.20.41.127.\n• Administració (50): 172.20.41.128/26 · hosts .41.129–.41.190 · difusió 172.20.41.191.\n• Convidats (25): 172.20.41.192/27 · hosts .41.193–.41.222 · difusió 172.20.41.223.\n• Servidors i impressores (20): 172.20.41.224/27 · hosts .41.225–.41.254 · difusió 172.20.41.255.\nEl bloc queda totalment ocupat: no hi ha marge de creixement i convindria demanar-ne un de més gran o reservar adreces.",
+        "keyPoints": [
+          "Assignació de més gran a més petit",
+          "Clínica /24 i telefonia /25 correctes",
+          "Administració /26 i les dues /27 correctes",
+          "Adreces de difusió i rangs d'hosts correctes",
+          "Observació sobre la manca de marge de creixement"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Com s'interconnecten les VLAN i com reben l'adreçament els equips?",
+        "points": 2,
+        "modelAnswer": "• Commutadors amb VLAN 802.1Q; enllaços troncals etiquetats cap al nucli.\n• Encaminament entre VLAN amb un commutador de capa 3 o el router/tallafocs (una interfície o subinterfície per VLAN que fa de passarel·la per defecte, p. ex. la primera adreça de cada rang).\n• DHCP centralitzat amb agent de retransmissió (DHCP relay / ip helper) a cada VLAN; adreces fixes o reserves per a servidors i impressores.\n• La telefonia IP amb QoS (prioritat de veu) i, si cal, alimentació PoE.",
+        "keyPoints": [
+          "VLAN 802.1Q i troncals",
+          "Encaminament entre VLAN en capa 3 amb passarel·la per VLAN",
+          "DHCP amb relay i adreces fixes per a servidors",
+          "QoS per a la veu"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Quines mesures de seguretat aplicaries a la segmentació?",
+        "points": 2,
+        "modelAnswer": "• La xarxa de convidats aïllada: només accés a Internet, sense accés a la xarxa corporativa ni a l'Anella de Salut.\n• Regles de tallafocs entre VLAN amb el principi de mínim privilegi (p. ex. només els ports necessaris cap als servidors).\n• Control d'accés a la xarxa per port (IEEE 802.1X) i Wi-Fi corporativa amb WPA2/WPA3-Enterprise.\n• Supervisió (logs al SIEM), xarxa de gestió separada i compliment de l'ENS.",
+        "keyPoints": [
+          "Aïllament de la xarxa de convidats",
+          "Filtratge entre VLAN amb mínim privilegi",
+          "802.1X i WPA2/WPA3-Enterprise",
+          "Monitorització i xarxa de gestió separada"
+        ]
+      },
+      {
+        "id": "d",
+        "prompt": "Un usuari pot fer ping a 172.20.41.225 però no pot obrir l'aplicació pel seu nom. Quina és la causa més probable i com ho comprovaries?",
+        "points": 2,
+        "modelAnswer": "• Si hi ha connectivitat IP però falla l'accés pel nom, la causa més probable és la resolució DNS.\n• Comprovacions: configuració DNS rebuda per DHCP (ipconfig /all), nslookup o dig del nom, accés al servidor DNS (port 53 UDP/TCP) a través del tallafocs, i registre A correcte a la zona.\n• Si el DNS resol bé, comprovar el port de l'aplicació (p. ex. 443) i el certificat.",
+        "keyPoints": [
+          "Identifica el DNS com a causa probable",
+          "Comprovació amb nslookup/dig i configuració rebuda",
+          "Revisió del port 53 al tallafocs i del registre A",
+          "Comprovació posterior del port de l'aplicació"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-03",
+    "title": "Base de dades per a l'inventari i les incidències TIC",
+    "topicIds": ["E3"],
+    "minutes": 45,
+    "context": "La unitat de sistemes vol substituir un full de càlcul per una base de dades relacional. El full actual té les columnes: num_serie, model, fabricant, telefon_fabricant, codi_centre, nom_centre, usuari_assignat, data_incidencia, descripcio_incidencia, tecnic. Cada equip és d'un centre, es pot assignar a diversos usuaris al llarg del temps i pot tenir moltes incidències.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Identifica els problemes de normalització del full actual i proposa l'esquema relacional normalitzat (fins a 3FN) amb claus primàries i foranes.",
+        "points": 4,
+        "modelAnswer": "Problemes: grups repetitius (diverses incidències per fila d'equip), redundància (nom_centre i telefon_fabricant repetits) i dependències transitives (num_serie → codi_centre → nom_centre; model → fabricant → telefon_fabricant).\nEsquema:\n• FABRICANT(id_fabricant PK, nom, telefon)\n• MODEL(id_model PK, nom, id_fabricant FK)\n• CENTRE(codi_centre PK, nom)\n• EQUIP(num_serie PK, id_model FK, codi_centre FK, data_alta)\n• USUARI(id_usuari PK, nom, …)\n• ASSIGNACIO(num_serie FK, id_usuari FK, data_inici, data_fi) amb PK (num_serie, id_usuari, data_inici)\n• TECNIC(id_tecnic PK, nom)\n• INCIDENCIA(id_incidencia PK, num_serie FK, id_tecnic FK, data, descripcio, estat)",
+        "keyPoints": [
+          "Detecta redundància i dependències transitives",
+          "Separa centre i fabricant/model en taules pròpies",
+          "Taula d'assignació per a la relació M:N amb dates",
+          "Taula d'incidències amb FK a equip i tècnic",
+          "PK i FK ben definides"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Escriu una consulta SQL que retorni, per a cada centre, el nombre d'incidències de l'any 2026, només per als centres amb més de 10 incidències, ordenat de més a menys.",
+        "points": 3,
+        "modelAnswer": "SELECT c.codi_centre, c.nom, COUNT(*) AS num_incidencies\nFROM INCIDENCIA i\n  JOIN EQUIP e ON e.num_serie = i.num_serie\n  JOIN CENTRE c ON c.codi_centre = e.codi_centre\nWHERE i.data >= DATE '2026-01-01' AND i.data < DATE '2027-01-01'\nGROUP BY c.codi_centre, c.nom\nHAVING COUNT(*) > 10\nORDER BY num_incidencies DESC;",
+        "keyPoints": [
+          "JOIN correctes incidència → equip → centre",
+          "Filtre de dates al WHERE",
+          "GROUP BY per centre",
+          "HAVING COUNT(*) > 10",
+          "ORDER BY descendent"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Escriu una consulta que llisti els equips que no han tingut mai cap incidència.",
+        "points": 2,
+        "modelAnswer": "SELECT e.num_serie\nFROM EQUIP e\n  LEFT JOIN INCIDENCIA i ON i.num_serie = e.num_serie\nWHERE i.id_incidencia IS NULL;\n\nAlternativa: SELECT num_serie FROM EQUIP e WHERE NOT EXISTS (SELECT 1 FROM INCIDENCIA i WHERE i.num_serie = e.num_serie);",
+        "keyPoints": [
+          "LEFT JOIN amb IS NULL o NOT EXISTS",
+          "Condició de combinació per num_serie",
+          "No usa = NULL"
+        ]
+      },
+      {
+        "id": "d",
+        "prompt": "Quins índexs crearies i quina mesura de recuperació garantiria que no es perden incidències registrades?",
+        "points": 1,
+        "modelAnswer": "• Índexs a les claus foranes més consultades (INCIDENCIA.num_serie, INCIDENCIA.data, EQUIP.codi_centre).\n• Transaccions ACID amb registre d'escriptura anticipada (WAL) i còpies de seguretat amb recuperació a un punt en el temps (PITR), d'acord amb un RPO definit.",
+        "keyPoints": [
+          "Índexs en FK i en la data",
+          "Transaccions ACID, WAL i còpies amb PITR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-04",
+    "title": "Resposta a un incident de ransomware en un hospital",
+    "topicIds": ["E7", "E1"],
+    "minutes": 45,
+    "context": "Dilluns a les 7 h, diversos servidors de fitxers i estacions d'un hospital mostren un missatge de rescat i els fitxers apareixen xifrats. Alguns d'aquests fitxers contenen informes clínics. El sistema d'història clínica encara funciona.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Quines són les primeres accions de contenció que faries?",
+        "points": 3,
+        "modelAnswer": "• Activar el procediment de gestió d'incidents i el comitè de crisi; informar el responsable de seguretat.\n• Aïllar de la xarxa els equips afectats (desconnectar, no apagar si cal preservar la memòria) i segmentar per evitar la propagació; bloquejar comptes compromesos i deshabilitar accessos remots sospitosos.\n• Protegir les còpies de seguretat (desconnectar-les) i els sistemes crítics que encara funcionen, com la història clínica.\n• Preservar evidències (logs, mostres, imatges forenses) i documentar-ho tot.\n• No pagar el rescat.",
+        "keyPoints": [
+          "Activa el procediment d'incidents i el comitè de crisi",
+          "Aïlla equips i segmenta la xarxa",
+          "Protegeix les còpies de seguretat i els sistemes crítics",
+          "Preserva evidències i documenta",
+          "No pagar el rescat"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "A qui s'ha de notificar l'incident i en quins terminis?",
+        "points": 3,
+        "modelAnswer": "• A l'Agència de Ciberseguretat de Catalunya, com a CSIRT de referència, i al CCN-CERT segons l'ENS, en el termini més breu possible.\n• Com que afecta dades personals de salut, és una violació de seguretat: el responsable l'ha de notificar a l'autoritat de control (APDCAT) sense dilació indeguda i, si és possible, en un màxim de 72 hores (art. 33 RGPD), amb la intervenció del delegat de protecció de dades.\n• Si hi ha un risc alt per als drets dels pacients, s'ha de comunicar també a les persones afectades (art. 34 RGPD).\n• Denúncia a la policia (Mossos d'Esquadra) i comunicació a la direcció i al CatSalut.",
+        "keyPoints": [
+          "Agència de Ciberseguretat de Catalunya / CCN-CERT",
+          "APDCAT en 72 hores (art. 33 RGPD)",
+          "Comunicació als afectats si el risc és alt (art. 34)",
+          "Participació del DPD",
+          "Denúncia policial"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Com plantejaries la recuperació dels serveis?",
+        "points": 2,
+        "modelAnswer": "• Prioritzar els serveis segons l'anàlisi d'impacte (BIA) i els seus RTO/RPO.\n• Reconstruir els sistemes des d'imatges netes i restaurar dades de còpies verificades i no infectades (estratègia 3-2-1 amb còpia fora de línia o immutable).\n• Abans de reconnectar: canvi de credencials, pedaços, verificació amb antivirus/EDR i monitorització reforçada.\n• Procediments de contingència en paper per a l'activitat assistencial mentre duri la recuperació.",
+        "keyPoints": [
+          "Priorització per BIA i RTO/RPO",
+          "Restauració des de còpies netes (3-2-1, fora de línia o immutable)",
+          "Canvi de credencials, pedaços i verificació abans de reconnectar",
+          "Contingència assistencial"
+        ]
+      },
+      {
+        "id": "d",
+        "prompt": "Quines mesures preventives proposaries per evitar que es repeteixi?",
+        "points": 2,
+        "modelAnswer": "• Autenticació multifactor, sobretot en accessos remots i comptes privilegiats; mínim privilegi.\n• Gestió de pedaços i de vulnerabilitats; EDR i SIEM amb supervisió 24x7.\n• Segmentació de la xarxa i filtratge del correu; formació contra el phishing.\n• Còpies immutables o fora de línia provades periòdicament; pla de continuïtat i exercicis; adequació a l'ENS de categoria ALTA.",
+        "keyPoints": [
+          "MFA i mínim privilegi",
+          "Pedaços, EDR/SIEM i supervisió",
+          "Segmentació i formació (phishing)",
+          "Còpies immutables provades i pla de continuïtat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-05",
+    "title": "Cerca d'un pacient per CIP i pla de proves",
+    "topicIds": ["E4"],
+    "minutes": 40,
+    "context": "Cal implementar una funció que cerqui un pacient pel seu codi d'identificació personal (CIP) dins d'una taula de N registres ordenada ascendentment pel CIP, en un mòdul escrit en C. La funció ha de retornar la posició del pacient o -1 si no hi és.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Escriu l'algorisme (en C o pseudocodi) i indica'n el cost.",
+        "points": 4,
+        "modelAnswer": "Cerca dicotòmica:\n\nint cerca(const Pacient v[], int n, const char *cip) {\n  int esq = 0, dre = n - 1;\n  while (esq <= dre) {\n    int mig = esq + (dre - esq) / 2;\n    int c = strcmp(v[mig].cip, cip);\n    if (c == 0) return mig;\n    if (c < 0) esq = mig + 1;\n    else dre = mig - 1;\n  }\n  return -1;\n}\n\nCost O(log n) perquè cada iteració descarta la meitat de l'interval. Una cerca seqüencial seria O(n).",
+        "keyPoints": [
+          "Usa cerca dicotòmica aprofitant l'ordenació",
+          "Condició del bucle esq <= dre i càlcul correcte del punt mig",
+          "Actualització correcta dels límits i retorn de -1",
+          "Comparació de cadenes amb strcmp",
+          "Cost O(log n)"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Dissenya els casos de prova amb classes d'equivalència i valors límit.",
+        "points": 3,
+        "modelAnswer": "• Taula buida (n = 0) → -1.\n• Taula d'un element: CIP present → 0; absent → -1.\n• CIP al primer element i a l'últim (valors límit) → 0 i n-1.\n• CIP en una posició intermèdia → posició correcta.\n• CIP menor que el primer i major que l'últim → -1.\n• CIP absent entre dos valors existents → -1.\n• Entrada invàlida (cip nul o amb format incorrecte) → comportament definit (p. ex. -1 o error controlat).",
+        "keyPoints": [
+          "Taula buida i d'un element",
+          "Valors límit: primer i últim element",
+          "Casos d'absència (menor, major i intermedi)",
+          "Entrades invàlides"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Com integraries el canvi al repositori Git de l'equip?",
+        "points": 3,
+        "modelAnswer": "• Crear una branca de funcionalitat (git checkout -b cerca-cip) a partir de la principal actualitzada (git pull).\n• Fer commits petits i descriptius (git add, git commit -m) incloent-hi les proves unitàries.\n• Pujar la branca (git push -u origin cerca-cip) i obrir una petició de fusió (pull/merge request) amb revisió de codi.\n• La integració contínua executa compilació i proves; si passen, es fusiona (git merge) i s'etiqueta la versió si escau (git tag -a).",
+        "keyPoints": [
+          "Branca de funcionalitat",
+          "Commits amb proves unitàries",
+          "Push i petició de fusió amb revisió",
+          "Integració contínua abans de fusionar"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-06",
+    "title": "Dimensionament de l'emmagatzematge i incidència de rendiment en un servidor",
+    "topicIds": ["E1"],
+    "minutes": 40,
+    "context": "Disposeu d'una cabina amb 8 discos de 4 TB per allotjar una base de dades transaccional i un arxiu de documents escanejats. A més, un servidor Linux d'aplicacions respon molt lentament: la càrrega és alta, la CPU està poc ocupada i hi ha molta activitat de disc.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Proposa la configuració RAID per a cada ús i calcula la capacitat útil.",
+        "points": 4,
+        "modelAnswer": "• Base de dades transaccional (moltes escriptures aleatòries): RAID 10 amb 4 discos → capacitat útil 2 × 4 TB = 8 TB; tolera la fallada d'un disc de cada mirall i té bon rendiment d'escriptura.\n• Arxiu documental (sobretot lectures): RAID 6 amb 4 discos → (4 - 2) × 4 TB = 8 TB, tolera dues fallades; o RAID 5 → 12 TB tolerant-ne una.\n• Alternativa per a tots 8 discos en RAID 6: (8 - 2) × 4 = 24 TB.\n• Recordar que el RAID no substitueix les còpies de seguretat.",
+        "keyPoints": [
+          "RAID 10 per a la base de dades, justificat per escriptures",
+          "Càlcul correcte de la capacitat de RAID 10",
+          "RAID 5/6 per a l'arxiu amb càlcul correcte",
+          "El RAID no substitueix les còpies"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Quina pot ser la causa del mal rendiment del servidor i com la diagnosticaries?",
+        "points": 4,
+        "modelAnswer": "• CPU poc ocupada amb molta E/S de disc apunta a manca de memòria: el sistema pagina en excés (hiperpaginació o thrashing) o fa servir l'espai d'intercanvi (swap).\n• Diagnosi: top/htop (memòria lliure, swap, estat dels processos en espera D), vmstat (columnes si/so de paginació), iostat (ocupació dels discos), free -m i els logs del sistema.\n• Solucions: identificar el procés que consumeix memòria, ajustar-ne la configuració, reduir el grau de multiprogramació o afegir memòria RAM.",
+        "keyPoints": [
+          "Relaciona el símptoma amb manca de memòria / thrashing",
+          "Eines de diagnosi (top, vmstat, iostat, free)",
+          "Identifica el procés responsable",
+          "Proposa solucions (ajustar o ampliar memòria)"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Desplegaries l'aplicació en màquines virtuals o en contenidors? Justifica-ho.",
+        "points": 2,
+        "modelAnswer": "• Contenidors (Kubernetes), d'acord amb el PDSIS: més lleugers perquè comparteixen el nucli de l'amfitrió, arrencada ràpida, escalat horitzontal i desplegament automatitzat amb el mateix artefacte a tots els entorns.\n• Les màquines virtuals (hipervisor de tipus 1) ofereixen més aïllament i convenen per a sistemes heretats o que requereixen un sistema operatiu propi.",
+        "keyPoints": [
+          "Contenidors: comparteixen nucli, lleugers i escalables",
+          "Màquines virtuals: més aïllament, sistemes heretats"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-07",
+    "title": "Substitució d'un sistema departamental alineada amb el Pla director",
+    "topicIds": ["E6", "E5"],
+    "minutes": 45,
+    "context": "La direcció de sistemes vol substituir el sistema departamental de farmàcia d'un hospital, que està obsolet. El nou sistema s'ha d'alinear amb el Pla director de sistemes d'informació del SISCAT i amb els seus principis d'arquitectura.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Quins principis d'arquitectura del PDSIS tindries en compte a l'hora de definir la solució?",
+        "points": 4,
+        "modelAnswer": "• Estructuració en dominis funcionals: el domini de farmàcia/medicació és responsable de les seves dades i les exposa per APIs estàndard (FHIR) i esdeveniments.\n• Preferència per components transversals ja existents (p. ex. el Transaccional terapèutic del SISCAT) abans d'un desenvolupament a mida.\n• Arquitectura cloud native en microserveis, base de dades per servei i interoperabilitat síncrona/asíncrona.\n• Seguretat Zero Trust, auditoria i observabilitat.\n• Gestió de l'obsolescència (de funció, de qualitat o de conveniència) i simplicitat (KISS, DRY).",
+        "keyPoints": [
+          "Domini funcional amb dades pròpies i APIs estàndard",
+          "Preferència per components transversals (Transaccional terapèutic)",
+          "Cloud native, microserveis i base de dades per servei",
+          "Zero Trust, auditoria i observabilitat",
+          "Gestió de l'obsolescència"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Com faries la consulta al mercat i quina documentació d'arquitectura exigiries al proveïdor?",
+        "points": 3,
+        "modelAnswer": "• Una RFI per conèixer les solucions del mercat i, després, una RFP o licitació amb requisits detallats per triar proveïdor.\n• Descripció d'arquitectura (DAQ) amb pla de capacitat, diagrames segons el model C4 (context, contenidors, components), entorns INT/PRE/PRO, pla de desplegament CI/CD i compliment de seguretat (ENS, RGPD) i d'interoperabilitat.",
+        "keyPoints": [
+          "RFI i després RFP / licitació",
+          "Descripció d'arquitectura (DAQ) i pla de capacitat",
+          "Diagrames amb el model C4",
+          "Requisits de seguretat i interoperabilitat"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Com proporcionaries dades del nou sistema a l'analítica corporativa i com organitzaries el projecte?",
+        "points": 3,
+        "modelAnswer": "• Analítica: consum asíncron a través d'EventHub (esdeveniments publicats pels microserveis o captura de canvis amb CDC), mai amb consultes directes a la base de dades transaccional.\n• Organització: patrocini de la direcció, una oficina de projecte amb seguiment periòdic, participació dels professionals de farmàcia i d'infermeria, pla de comunicació i pla de migració de dades i de formació.",
+        "keyPoints": [
+          "Analítica via EventHub / CDC, sense consultes a la BD transaccional",
+          "Patrocini i oficina de projecte",
+          "Participació dels professionals",
+          "Plans de migració, formació i comunicació"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SP-08",
+    "title": "Protecció de dades en un projecte d'analítica amb dades clíniques",
+    "topicIds": ["E7", "E3"],
+    "minutes": 40,
+    "context": "Un servei clínic vol crear un repositori analític (data lake) amb dades de les històries clíniques de 200.000 pacients per estudiar reingressos i entrenar un model predictiu. Una empresa externa farà el desenvolupament i el manteniment.",
+    "tasks": [
+      {
+        "id": "a",
+        "prompt": "Quines obligacions del RGPD i de la LOPDGDD s'han de complir abans de començar?",
+        "points": 4,
+        "modelAnswer": "• Determinar la base jurídica: les dades de salut són una categoria especial (art. 9 RGPD); cal una excepció aplicable (p. ex. interès públic en salut pública o recerca amb les garanties de la LOPDGDD).\n• Avaluació d'impacte (AIPD) obligatòria perquè és un tractament a gran escala de dades de salut (art. 35), amb l'assessorament del DPD.\n• Inscripció al registre d'activitats de tractament i informació als interessats.\n• Contracte d'encarregat del tractament amb l'empresa externa (art. 28).\n• Principis de minimització, limitació de la finalitat i protecció des del disseny i per defecte.",
+        "keyPoints": [
+          "Dades de salut com a categoria especial i base jurídica",
+          "AIPD obligatòria amb el DPD",
+          "Contracte d'encarregat (art. 28)",
+          "Registre d'activitats i informació",
+          "Minimització i privacitat des del disseny"
+        ]
+      },
+      {
+        "id": "b",
+        "prompt": "Quines mesures tècniques aplicaries a les dades del repositori?",
+        "points": 3,
+        "modelAnswer": "• Pseudonimització (substituir el CIP per un identificador, amb la clau custodiada per separat) o anonimització quan sigui possible; recordar que les dades pseudonimitzades continuen sent personals.\n• Xifratge en repòs i en trànsit, control d'accés per rols amb mínim privilegi i autenticació multifactor.\n• Registre i auditoria dels accessos; entorns separats i sense dades reals en desenvolupament.\n• Mesures de l'ENS segons la categoria del sistema (previsiblement ALTA).",
+        "keyPoints": [
+          "Pseudonimització amb clau separada",
+          "Xifratge i control d'accés amb mínim privilegi",
+          "Auditoria d'accessos",
+          "Mesures de l'ENS"
+        ]
+      },
+      {
+        "id": "c",
+        "prompt": "Quina arquitectura de dades proposaries i com alimentaries el repositori?",
+        "points": 3,
+        "modelAnswer": "• Un data lake amb zones (dades en brut, depurades i explotació) i esquema en lectura, combinat amb un model analític estructurat (magatzem de dades o lakehouse) per als informes.\n• Alimentació asíncrona via EventHub o processos ETL/ELT, sense consultes pesades a les bases de dades transaccionals.\n• Processament distribuït (p. ex. Spark) per entrenar el model; analítica predictiva, i validació del model amb dades separades.\n• Catàleg i qualitat de dades (veracitat) i traçabilitat de l'origen.",
+        "keyPoints": [
+          "Data lake per zones i/o lakehouse",
+          "Ingestió asíncrona o ETL/ELT sense carregar els sistemes transaccionals",
+          "Processament distribuït i analítica predictiva",
+          "Qualitat i catàleg de dades"
+        ]
+      }
+    ]
+  }
+]

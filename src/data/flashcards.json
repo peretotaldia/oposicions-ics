@@ -1,0 +1,1106 @@
+[
+  {
+    "id": "F-T1-1",
+    "topicId": "T1",
+    "front": "Què és el SISCAT?",
+    "back": "Sistema sanitari integral d'utilització pública de Catalunya: xarxa de centres, serveis i establiments sanitaris d'utilització pública (ICS + concertats)."
+  },
+  {
+    "id": "F-T2-1",
+    "topicId": "T2",
+    "front": "Llei de creació de l'ICS com a empresa pública",
+    "back": "Llei 8/2007, de 30 de juliol, de l'Institut Català de la Salut (Estatuts aprovats pel Decret 13/2009)."
+  },
+  {
+    "id": "F-T3-1",
+    "topicId": "T3",
+    "front": "Drets ARSOPOL (RGPD / LO 3/2018)",
+    "back": "Accés, Rectificació, Supressió, Oposició, Portabilitat, Oblit i Limitació del tractament."
+  },
+  {
+    "id": "F-T4-1",
+    "topicId": "T4",
+    "front": "Estatut marc del personal estatutari",
+    "back": "Llei 55/2003, de 16 de desembre. Regula classificació, drets/deures, retribucions, situacions i règim disciplinari."
+  },
+  {
+    "id": "F-T5-1",
+    "topicId": "T5",
+    "front": "Norma de l'EBEP i Acord ICS vigent al temari",
+    "back": "RDL 5/2015 (TREBEP) i III Acord de la Mesa Sectorial de Negociació de Sanitat de l'ICS."
+  },
+  {
+    "id": "F-T6-1",
+    "topicId": "T6",
+    "front": "Diferència entre Carrera Professional i DPO",
+    "back": "Carrera professional: reconeixement del desenvolupament i mèrits individuals per nivells. DPO: retribució variable lligada al compliment anual d'objectius."
+  },
+  {
+    "id": "F-T7-1",
+    "topicId": "T7",
+    "front": "Llei de PRL i Reglament dels Serveis de Prevenció",
+    "back": "Llei 31/1995 de Prevenció de Riscos Laborals i Reial decret 39/1997 (Reglament dels serveis de prevenció)."
+  },
+  {
+    "id": "F-T8-1",
+    "topicId": "T8",
+    "front": "Lleis catalanes d'igualtat i violència masclista",
+    "back": "Igualtat efectiva: Llei 17/2015. Violència masclista: Llei 5/2008 (modificada per la Llei 17/2020). A l'ICS: II Pla d'Igualtat."
+  },
+  {
+    "id": "F-T9-1",
+    "topicId": "T9",
+    "front": "Els 4 principis de la bioètica",
+    "back": "Autonomia, Beneficència, No-maleficència i Justícia."
+  },
+  {
+    "id": "F-T10-1",
+    "topicId": "T10",
+    "front": "Què és el diagrama causa-efecte (Ishikawa)?",
+    "back": "Eina de resolució de problemes (espina de peix) que identifica i agrupa les possibles causes arrel d'un problema de qualitat."
+  },
+  {
+    "id": "F-T11-1",
+    "topicId": "T11",
+    "front": "Decret d'Administració digital de Catalunya",
+    "back": "Decret 76/2020, de 4 d'agost, d'Administració digital."
+  },
+  {
+    "id": "F-E1-1",
+    "topicId": "E1",
+    "front": "Diferència entre procés i fil (thread)",
+    "back": "Un procés té el seu propi espai d'adreces i recursos; els fils dins d'un mateix procés comparteixen memòria i recursos però tenen pila i registres propis."
+  },
+  {
+    "id": "F-E2-1",
+    "topicId": "E2",
+    "front": "Encaixada de mans de TCP (3-way handshake)",
+    "back": "1) Client envia SYN → 2) Servidor respon SYN-ACK → 3) Client confirma amb ACK."
+  },
+  {
+    "id": "F-E3-1",
+    "topicId": "E3",
+    "front": "Propietats ACID d'una transacció BBDD",
+    "back": "Atomicitat, Consistència, Aïllament (Isolation) i Durabilitat."
+  },
+  {
+    "id": "F-E4-1",
+    "topicId": "E4",
+    "front": "Condicions imprescindibles d'una funció recursiva",
+    "back": "1) Cas base (condició d'aturada) i 2) Cas recursiu que avança cap al cas base."
+  },
+  {
+    "id": "F-E5-1",
+    "topicId": "E5",
+    "front": "Protocols clau d'interoperabilitat sanitària",
+    "back": "HL7 v2 (missatgeria clínica), HL7 FHIR (APIs REST modernes) i DICOM (imatge mèdica)."
+  },
+  {
+    "id": "F-E6-1",
+    "topicId": "E6",
+    "front": "Principals sistemes d'informació de l'ICS / SISCAT",
+    "back": "ECAP (Atenció Primària), SAP/Argos (Hospitalària ICS), HC3 (Història Clínica Compartida) i La Meva Salut (portal ciutadà)."
+  },
+  {
+    "id": "F-E7-1",
+    "topicId": "E7",
+    "front": "Les 5 dimensions de seguretat de l'ENS (RD 311/2022)",
+    "back": "Disponibilitat, Autenticitat, Integritat, Confidencialitat i Traçabilitat."
+  },
+  {
+    "id": "F-T3-301",
+    "topicId": "T3",
+    "front": "Conservació de la història clínica",
+    "back": "Llei 41/2002 (art. 17): mínim 5 anys des de l'alta. A Catalunya, la Llei 21/2000 (art. 12.4) obliga a conservar 15 anys els fulls de consentiment, informes d'alta i quirúrgics, registre de part, anestèsia, exploracions complementàries, necròpsia i anatomia patològica. La resta es pot destruir als 5 anys (art. 12.6)."
+  },
+  {
+    "id": "F-T3-302",
+    "topicId": "T3",
+    "front": "Accés a la història clínica (Llei 41/2002, art. 16)",
+    "back": "Professionals que diagnostiquen o tracten: hi tenen accés. Administració i gestió: només dades de les seves funcions. Usos judicials, epidemiològics, de recerca o docència: dades identificatives separades. Tothom qui hi accedeix té deure de secret. Les comunitats autònomes regulen la constància dels accessos."
+  },
+  {
+    "id": "F-T3-303",
+    "topicId": "T3",
+    "front": "Voluntats anticipades (Llei 21/2000, art. 8)",
+    "back": "Persona major d'edat, capaç i lliure; pot designar un representant. Es formalitzen davant de notari (sense testimonis), de tres testimonis (dos sense parentiu ni relació patrimonial), d'un professional sanitari o del treball social, o d'un professional d'un servei residencial i un testimoni. A l'Estat: instruccions prèvies."
+  },
+  {
+    "id": "F-T7-301",
+    "topicId": "T7",
+    "front": "Organització de la prevenció (RD 39/1997)",
+    "back": "Modalitats: empresari personalment, treballadors designats, servei propi o servei aliè (art. 10). Empresari personalment: fins a 10 treballadors, o 25 amb un únic centre, i mai la vigilància de la salut (art. 11). Servei propi obligatori amb més de 500 treballadors, o entre 250 i 500 amb activitats de l'annex I (art. 14), amb dues especialitats com a mínim (art. 15)."
+  },
+  {
+    "id": "F-T7-302",
+    "topicId": "T7",
+    "front": "Pantalles de visualització (RD 488/1997)",
+    "back": "Treballador: qui utilitza la pantalla habitualment i durant una part rellevant de la feina. S'avaluen el temps d'ús, l'atenció contínua i el grau d'atenció. Calen pauses o alternança de tasques. Vigilància de la salut abans de començar, periòdicament i si hi ha trastorns. Correctors especials gratuïts si cal."
+  },
+  {
+    "id": "F-T5-301",
+    "topicId": "T5",
+    "front": "Funcionaris interins (art. 10.1 TREBEP)",
+    "back": "Causes: plaça vacant (màx. 3 anys), substitució transitòria, programes temporals (3 anys + 12 mesos per llei) i excés de tasques (9 mesos en 18)."
+  },
+  {
+    "id": "F-T5-302",
+    "topicId": "T5",
+    "front": "Grups de classificació del TREBEP (art. 76)",
+    "back": "A1 i A2: grau universitari. B: tècnic superior. C1: batxiller o tècnic. C2: graduat en ESO."
+  },
+  {
+    "id": "F-T5-303",
+    "topicId": "T5",
+    "front": "Xifres clau del TREBEP",
+    "back": "Edat mínima d'accés: 16 anys (art. 56). Assumptes particulars: 6 dies (art. 48.k). Vacances: 22 dies hàbils (art. 50). Prescripció de faltes: molt greus 3 anys, greus 2 anys, lleus 6 mesos (art. 97). Suspensió de funcions: màx. 6 anys (art. 96)."
+  },
+  {
+    "id": "F-T7-201",
+    "topicId": "T7",
+    "front": "Definicions de la LPRL (art. 4)",
+    "back": "Risc laboral: possibilitat de patir un dany derivat del treball; la gravetat es valora per probabilitat i severitat. Risc greu i imminent: probable en un futur immediat i amb dany greu."
+  },
+  {
+    "id": "F-T7-202",
+    "topicId": "T7",
+    "front": "Òrgans de participació en PRL",
+    "back": "Delegats de prevenció: escollits pels representants del personal d'entre ells (art. 35; 50-100 treballadors → 2, fins a 8). Comitè de Seguretat i Salut: paritari, obligatori des de 50 treballadors, es reuneix trimestralment (art. 38)."
+  },
+  {
+    "id": "F-T1-101",
+    "topicId": "T1",
+    "front": "LOSC",
+    "back": "Llei 15/1990, de 9 de juliol, d'ordenació sanitària de Catalunya. Crea el CatSalut."
+  },
+  {
+    "id": "F-T1-102",
+    "topicId": "T1",
+    "front": "Model sanitari català",
+    "back": "Separació de funcions: Departament de Salut (regula i planifica), CatSalut (finança i compra), proveïdors del SISCAT (presten)."
+  },
+  {
+    "id": "F-T1-103",
+    "topicId": "T1",
+    "front": "Unitat territorial de l'atenció primària",
+    "back": "Àrea bàsica de salut (ABS) → sectors sanitaris → regions sanitàries (7)."
+  },
+  {
+    "id": "F-T1-104",
+    "topicId": "T1",
+    "front": "Pla de salut de Catalunya",
+    "back": "Instrument indicatiu i marc de referència de totes les actuacions públiques en salut. Periodicitat quinquennal."
+  },
+  {
+    "id": "F-T1-105",
+    "topicId": "T1",
+    "front": "SISCAT",
+    "back": "Sistema sanitari integral d'utilització pública de Catalunya. Regulat pel Decret 196/2010."
+  },
+  {
+    "id": "F-T1-106",
+    "topicId": "T1",
+    "front": "Llei general de sanitat",
+    "back": "Llei 14/1986, de 25 d'abril. Crea el Sistema Nacional de Salut."
+  },
+  {
+    "id": "F-T2-101",
+    "topicId": "T2",
+    "front": "Llei de l'ICS",
+    "back": "Llei 8/2007, de 30 de juliol: transforma l'ICS en empresa pública amb personalitat jurídica pròpia."
+  },
+  {
+    "id": "F-T2-102",
+    "topicId": "T2",
+    "front": "Creació de l'ICS",
+    "back": "Llei 12/1983, de 14 de juliol, d'administració institucional de la sanitat."
+  },
+  {
+    "id": "F-T2-103",
+    "topicId": "T2",
+    "front": "Òrgans de govern de l'ICS",
+    "back": "Consell d'Administració i director/a gerent."
+  },
+  {
+    "id": "F-T2-104",
+    "topicId": "T2",
+    "front": "Pes de l'ICS",
+    "back": "8 hospitals, ~80% de l'atenció primària, ~30% dels recursos de provisió de Catalunya."
+  },
+  {
+    "id": "F-T2-105",
+    "topicId": "T2",
+    "front": "Personal de l'ICS",
+    "back": "Majoritàriament estatutari, regulat per l'Estatut marc (Llei 55/2003)."
+  },
+  {
+    "id": "F-T3-101",
+    "topicId": "T3",
+    "front": "Llei catalana de drets del pacient",
+    "back": "Llei 21/2000, de 29 de desembre (informació, autonomia i documentació clínica). Estatal: Llei 41/2002."
+  },
+  {
+    "id": "F-T3-102",
+    "topicId": "T3",
+    "front": "Consentiment informat (Llei 41/2002)",
+    "back": "Verbal com a regla; per escrit en cirurgia, procediments invasors i amb riscos notoris. Revocable per escrit."
+  },
+  {
+    "id": "F-T3-103",
+    "topicId": "T3",
+    "front": "Majoria d'edat sanitària",
+    "back": "16 anys (excepte actuacions de greu risc: decideix el representant després d'escoltar el menor)."
+  },
+  {
+    "id": "F-T3-104",
+    "topicId": "T3",
+    "front": "Voluntats anticipades (Catalunya)",
+    "back": "Davant notari o 3 testimonis majors d'edat (2 sense parentiu fins al 2n grau ni vincle patrimonial)."
+  },
+  {
+    "id": "F-T3-105",
+    "topicId": "T3",
+    "front": "Conservació de la història clínica (Llei 41/2002)",
+    "back": "Mínim 5 anys des de l'alta de cada procés assistencial."
+  },
+  {
+    "id": "F-T3-106",
+    "topicId": "T3",
+    "front": "Drets RGPD (ARSOPOL)",
+    "back": "Accés, Rectificació, Supressió, Oposició, Portabilitat, Limitació, no ser objecte de decisions automatitzades."
+  },
+  {
+    "id": "F-T3-107",
+    "topicId": "T3",
+    "front": "Termini de resposta als drets (RGPD)",
+    "back": "1 mes, prorrogable 2 mesos més."
+  },
+  {
+    "id": "F-T3-108",
+    "topicId": "T3",
+    "front": "Principis art. 5 RGPD",
+    "back": "Licitud-lleialtat-transparència, limitació de finalitat, minimització, exactitud, limitació de conservació, integritat-confidencialitat, responsabilitat proactiva."
+  },
+  {
+    "id": "F-T3-109",
+    "topicId": "T3",
+    "front": "LOPDGDD",
+    "back": "Llei orgànica 3/2018, de 5 de desembre. RGPD aplicable des del 25/05/2018."
+  },
+  {
+    "id": "F-T4-101",
+    "topicId": "T4",
+    "front": "Estatut marc",
+    "back": "Llei 55/2003, de 16 de desembre, del personal estatutari dels serveis de salut."
+  },
+  {
+    "id": "F-T4-102",
+    "topicId": "T4",
+    "front": "Nomenaments temporals (Estatut marc)",
+    "back": "Interinitat, eventual i substitució."
+  },
+  {
+    "id": "F-T4-103",
+    "topicId": "T4",
+    "front": "Retribucions bàsiques",
+    "back": "Sou, triennis i pagues extraordinàries."
+  },
+  {
+    "id": "F-T4-104",
+    "topicId": "T4",
+    "front": "Retribucions complementàries",
+    "back": "Destinació, específic, productivitat, atenció continuada i carrera."
+  },
+  {
+    "id": "F-T4-105",
+    "topicId": "T4",
+    "front": "Jornada màxima (Estatut marc)",
+    "back": "48 h setmanals de mitjana en còmput semestral, guàrdies incloses."
+  },
+  {
+    "id": "F-T4-106",
+    "topicId": "T4",
+    "front": "Descans diari",
+    "back": "12 hores ininterrompudes entre jornades."
+  },
+  {
+    "id": "F-T4-107",
+    "topicId": "T4",
+    "front": "Vacances (Estatut marc)",
+    "back": "Mínim 30 dies naturals (o la part proporcional)."
+  },
+  {
+    "id": "F-T4-108",
+    "topicId": "T4",
+    "front": "Jubilació forçosa",
+    "back": "65 anys; prolongació voluntària fins als 70 si es demana i ho autoritza el servei de salut."
+  },
+  {
+    "id": "F-T4-109",
+    "topicId": "T4",
+    "front": "Incompatibilitats",
+    "back": "Llei 53/1984, de 26 de desembre."
+  },
+  {
+    "id": "F-T5-101",
+    "topicId": "T5",
+    "front": "EBEP",
+    "back": "RDL 5/2015, de 30 d'octubre (text refós)."
+  },
+  {
+    "id": "F-T5-102",
+    "topicId": "T5",
+    "front": "Classes d'empleats públics",
+    "back": "Funcionaris de carrera, funcionaris interins, personal laboral i personal eventual."
+  },
+  {
+    "id": "F-T5-103",
+    "topicId": "T5",
+    "front": "Titulacions per grups (EBEP)",
+    "back": "A1/A2: grau; B: tècnic superior; C1: batxiller o tècnic; C2: ESO."
+  },
+  {
+    "id": "F-T5-104",
+    "topicId": "T5",
+    "front": "Permisos (EBEP)",
+    "back": "Assumptes particulars: 6 dies. Matrimoni: 15 dies. Vacances: 22 dies hàbils."
+  },
+  {
+    "id": "F-T5-105",
+    "topicId": "T5",
+    "front": "Prescripció de faltes (EBEP)",
+    "back": "Molt greus: 3 anys. Greus: 2 anys. Lleus: 6 mesos."
+  },
+  {
+    "id": "F-T5-106",
+    "topicId": "T5",
+    "front": "Interins en vacant (Llei 20/2021)",
+    "back": "Màxim 3 anys."
+  },
+  {
+    "id": "F-T5-107",
+    "topicId": "T5",
+    "front": "Codi de conducta (EBEP)",
+    "back": "Principis ètics (art. 53) i principis de conducta (art. 54)."
+  },
+  {
+    "id": "F-T6-101",
+    "topicId": "T6",
+    "front": "DPO",
+    "back": "Direcció per objectius: Peter Drucker (1954). Fases: fixar objectius, seguiment i avaluació."
+  },
+  {
+    "id": "F-T6-102",
+    "topicId": "T6",
+    "front": "Objectius SMART",
+    "back": "Específics, mesurables, assolibles, rellevants i delimitats en el temps."
+  },
+  {
+    "id": "F-T6-103",
+    "topicId": "T6",
+    "front": "Carrera professional (Estatut marc)",
+    "back": "Dret a progressar de manera individualitzada en coneixements, experiència i compliment d'objectius. Es retribueix amb el complement de carrera."
+  },
+  {
+    "id": "F-T6-104",
+    "topicId": "T6",
+    "front": "Graus de desenvolupament professional (LOPS)",
+    "back": "4 graus (Llei 44/2003, art. 38)."
+  },
+  {
+    "id": "F-T6-105",
+    "topicId": "T6",
+    "front": "Retribució variable",
+    "back": "Lligada al complement de productivitat i al grau d'assoliment dels objectius."
+  },
+  {
+    "id": "F-T7-101",
+    "topicId": "T7",
+    "front": "Llei de PRL",
+    "back": "Llei 31/1995, de 8 de novembre. Reglament dels serveis de prevenció: RD 39/1997."
+  },
+  {
+    "id": "F-T7-102",
+    "topicId": "T7",
+    "front": "Modalitats preventives",
+    "back": "Empresari, treballadors designats, servei de prevenció propi, aliè (i mancomunat)."
+  },
+  {
+    "id": "F-T7-103",
+    "topicId": "T7",
+    "front": "Comitè de Seguretat i Salut",
+    "back": "Obligatori a partir de 50 treballadors."
+  },
+  {
+    "id": "F-T7-104",
+    "topicId": "T7",
+    "front": "Delegats de prevenció",
+    "back": "50-100: 2 · 101-500: 3 · 501-1.000: 4 · 1.001-2.000: 5."
+  },
+  {
+    "id": "F-T7-105",
+    "topicId": "T7",
+    "front": "Especialitats de nivell superior",
+    "back": "Medicina del treball, seguretat, higiene industrial, ergonomia i psicosociologia."
+  },
+  {
+    "id": "F-T7-106",
+    "topicId": "T7",
+    "front": "Pantalles de visualització",
+    "back": "RD 488/1997."
+  },
+  {
+    "id": "F-T7-107",
+    "topicId": "T7",
+    "front": "Risc greu i imminent",
+    "back": "El treballador pot interrompre l'activitat i abandonar el lloc (art. 21)."
+  },
+  {
+    "id": "F-T8-101",
+    "topicId": "T8",
+    "front": "Igualtat (Catalunya)",
+    "back": "Llei 17/2015, del 21 de juliol, d'igualtat efectiva de dones i homes. Estatal: LO 3/2007."
+  },
+  {
+    "id": "F-T8-102",
+    "topicId": "T8",
+    "front": "Violència masclista",
+    "back": "Llei 5/2008, del 24 d'abril, modificada per la Llei 17/2020."
+  },
+  {
+    "id": "F-T8-103",
+    "topicId": "T8",
+    "front": "Formes de violència (Llei 5/2008)",
+    "back": "Física, psicològica, sexual i econòmica."
+  },
+  {
+    "id": "F-T8-104",
+    "topicId": "T8",
+    "front": "Àmbits (Llei 5/2008)",
+    "back": "Parella, familiar, laboral i social o comunitari."
+  },
+  {
+    "id": "F-T8-105",
+    "topicId": "T8",
+    "front": "Presència equilibrada",
+    "back": "Cap sexe per sobre del 60% ni per sota del 40%."
+  },
+  {
+    "id": "F-T8-106",
+    "topicId": "T8",
+    "front": "Plans d'igualtat",
+    "back": "Obligatoris a partir de 50 persones treballadores."
+  },
+  {
+    "id": "F-T8-107",
+    "topicId": "T8",
+    "front": "Telèfons",
+    "back": "900 900 120 (Catalunya) · 016 (estatal)."
+  },
+  {
+    "id": "F-T9-101",
+    "topicId": "T9",
+    "front": "Principis de bioètica",
+    "back": "Autonomia, beneficència, no-maleficència i justícia (Beauchamp i Childress, 1979)."
+  },
+  {
+    "id": "F-T9-102",
+    "topicId": "T9",
+    "front": "Informe Belmont (1978)",
+    "back": "Respecte per les persones, beneficència i justícia."
+  },
+  {
+    "id": "F-T9-103",
+    "topicId": "T9",
+    "front": "Diego Gracia",
+    "back": "Ètica de mínims: no-maleficència i justícia. Ètica de màxims: autonomia i beneficència."
+  },
+  {
+    "id": "F-T9-104",
+    "topicId": "T9",
+    "front": "Secret professional (Codi penal)",
+    "back": "Art. 199: revelació de secrets per un professional (presó, multa i inhabilitació)."
+  },
+  {
+    "id": "F-T9-105",
+    "topicId": "T9",
+    "front": "Intimitat (Constitució)",
+    "back": "Article 18 CE. Protecció de la salut: article 43."
+  },
+  {
+    "id": "F-T9-106",
+    "topicId": "T9",
+    "front": "Comitè d'Ètica Assistencial",
+    "back": "Consultiu: les seves recomanacions no són vinculants."
+  },
+  {
+    "id": "F-T10-101",
+    "topicId": "T10",
+    "front": "Tríada de Donabedian",
+    "back": "Estructura, procés i resultat."
+  },
+  {
+    "id": "F-T10-102",
+    "topicId": "T10",
+    "front": "Cicle PDCA",
+    "back": "Planificar, fer, verificar i actuar (Deming/Shewhart)."
+  },
+  {
+    "id": "F-T10-103",
+    "topicId": "T10",
+    "front": "Diagrama causa-efecte",
+    "back": "Ishikawa (espina de peix). 6M: mètodes, màquines, materials, mà d'obra, mesura, medi ambient."
+  },
+  {
+    "id": "F-T10-104",
+    "topicId": "T10",
+    "front": "Pareto",
+    "back": "~20% de les causes provoquen ~80% dels problemes."
+  },
+  {
+    "id": "F-T10-105",
+    "topicId": "T10",
+    "front": "SERVQUAL",
+    "back": "Tangibles, fiabilitat, capacitat de resposta, seguretat i empatia."
+  },
+  {
+    "id": "F-T10-106",
+    "topicId": "T10",
+    "front": "Eficàcia / efectivitat / eficiència",
+    "back": "Condicions ideals / condicions reals / resultat en relació amb els recursos."
+  },
+  {
+    "id": "F-T11-101",
+    "topicId": "T11",
+    "front": "Lleis de procediment",
+    "back": "Llei 39/2015 (procediment administratiu comú) i Llei 40/2015 (règim jurídic del sector públic)."
+  },
+  {
+    "id": "F-T11-102",
+    "topicId": "T11",
+    "front": "Obligats a relació electrònica",
+    "back": "Persones jurídiques, entitats sense personalitat, professionals col·legiats, empleats públics (art. 14 Llei 39/2015)."
+  },
+  {
+    "id": "F-T11-103",
+    "topicId": "T11",
+    "front": "Notificació electrònica rebutjada",
+    "back": "10 dies naturals sense accedir-hi."
+  },
+  {
+    "id": "F-T11-104",
+    "topicId": "T11",
+    "front": "Termini per resoldre (supletori)",
+    "back": "3 mesos."
+  },
+  {
+    "id": "F-T11-105",
+    "topicId": "T11",
+    "front": "Recursos",
+    "back": "Alçada i reposició: 1 mes (actes expressos)."
+  },
+  {
+    "id": "F-T11-106",
+    "topicId": "T11",
+    "front": "Administració electrònica catalana",
+    "back": "Llei 29/2010. Consorci AOC: e-NOTUM, VÀLid, idCAT, EACAT."
+  },
+  {
+    "id": "F-T11-107",
+    "topicId": "T11",
+    "front": "Conservació a llarg termini",
+    "back": "PDF/A (ISO 19005)."
+  },
+  {
+    "id": "F-E1-101",
+    "topicId": "E1",
+    "front": "Estats d'un procés",
+    "back": "Nou, preparat, en execució, en espera i acabat."
+  },
+  {
+    "id": "F-E1-102",
+    "topicId": "E1",
+    "front": "fork()",
+    "back": "Retorna 0 al fill i el PID del fill al pare. exec() substitueix la imatge del procés."
+  },
+  {
+    "id": "F-E1-103",
+    "topicId": "E1",
+    "front": "Condicions d'interbloqueig (Coffman)",
+    "back": "Exclusió mútua, retenció i espera, no expropiació i espera circular."
+  },
+  {
+    "id": "F-E1-104",
+    "topicId": "E1",
+    "front": "Secció crítica",
+    "back": "Exclusió mútua, progrés i espera limitada."
+  },
+  {
+    "id": "F-E1-105",
+    "topicId": "E1",
+    "front": "Paginació",
+    "back": "Elimina la fragmentació externa; pot tenir fragmentació interna. TLB = memòria cau de traduccions."
+  },
+  {
+    "id": "F-E1-106",
+    "topicId": "E1",
+    "front": "Anomalia de Belady",
+    "back": "Amb FIFO, més marcs poden donar més fallades de pàgina."
+  },
+  {
+    "id": "F-E1-107",
+    "topicId": "E1",
+    "front": "RAID",
+    "back": "0 sense redundància · 1 mirall · 5 paritat distribuïda (tolera 1) · 6 doble paritat (tolera 2)."
+  },
+  {
+    "id": "F-E1-108",
+    "topicId": "E1",
+    "front": "Hipervisors",
+    "back": "Tipus 1 sobre maquinari (ESXi, Hyper-V, Xen) · Tipus 2 sobre SO (VirtualBox)."
+  },
+  {
+    "id": "F-E1-109",
+    "topicId": "E1",
+    "front": "Planificació",
+    "back": "FCFS (efecte comboi), SJF (mínim temps d'espera mitjà), RR (quàntum), prioritats (envelliment contra inanició)."
+  },
+  {
+    "id": "F-E2-101",
+    "topicId": "E2",
+    "front": "Capa de cada dispositiu",
+    "back": "Hub: 1 · Switch: 2 · Router: 3."
+  },
+  {
+    "id": "F-E2-102",
+    "topicId": "E2",
+    "front": "Rangs privats (RFC 1918)",
+    "back": "10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16."
+  },
+  {
+    "id": "F-E2-103",
+    "topicId": "E2",
+    "front": "Hosts per màscara",
+    "back": "/24: 254 · /25: 126 · /26: 62 · /27: 30 · /28: 14 · /29: 6 · /30: 2."
+  },
+  {
+    "id": "F-E2-104",
+    "topicId": "E2",
+    "front": "Ports clau",
+    "back": "SSH 22 · SMTP 25 · DNS 53 · HTTP 80 · HTTPS 443 · LDAP 389 · LDAPS 636 · RDP 3389 · SNMP 161 · NTP 123."
+  },
+  {
+    "id": "F-E2-105",
+    "topicId": "E2",
+    "front": "Handshake TCP",
+    "back": "SYN → SYN-ACK → ACK. Tancament amb FIN."
+  },
+  {
+    "id": "F-E2-106",
+    "topicId": "E2",
+    "front": "DHCP",
+    "back": "Discover, Offer, Request, Acknowledge (DORA). UDP 67/68."
+  },
+  {
+    "id": "F-E2-107",
+    "topicId": "E2",
+    "front": "Encaminament",
+    "back": "OSPF: estat d'enllaç (Dijkstra) · RIP: vector distància (15 salts) · BGP: entre sistemes autònoms."
+  },
+  {
+    "id": "F-E2-108",
+    "topicId": "E2",
+    "front": "Shannon i Nyquist",
+    "back": "Shannon: C = B·log2(1+S/N) · Nyquist: 2B·log2(V)."
+  },
+  {
+    "id": "F-E3-101",
+    "topicId": "E3",
+    "front": "Formes normals",
+    "back": "1FN: valors atòmics · 2FN: sense dependències parcials · 3FN: sense dependències transitives · FNBC: tot determinant és clau candidata."
+  },
+  {
+    "id": "F-E3-102",
+    "topicId": "E3",
+    "front": "Subllenguatges SQL",
+    "back": "DDL: CREATE/ALTER/DROP · DML: SELECT/INSERT/UPDATE/DELETE · DCL: GRANT/REVOKE · TCL: COMMIT/ROLLBACK."
+  },
+  {
+    "id": "F-E3-103",
+    "topicId": "E3",
+    "front": "Ordre lògic d'un SELECT",
+    "back": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY."
+  },
+  {
+    "id": "F-E3-104",
+    "topicId": "E3",
+    "front": "ACID",
+    "back": "Atomicitat, consistència, aïllament i durabilitat."
+  },
+  {
+    "id": "F-E3-105",
+    "topicId": "E3",
+    "front": "5 V del Big Data",
+    "back": "Volum, velocitat, varietat, veracitat i valor."
+  },
+  {
+    "id": "F-E3-106",
+    "topicId": "E3",
+    "front": "Teorema CAP",
+    "back": "Consistència, disponibilitat, tolerància a particions: amb partició, cal triar entre C i A."
+  },
+  {
+    "id": "F-E3-107",
+    "topicId": "E3",
+    "front": "Tipus NoSQL",
+    "back": "Clau-valor (Redis) · documental (MongoDB) · columnes (Cassandra, HBase) · grafs (Neo4j)."
+  },
+  {
+    "id": "F-E3-108",
+    "topicId": "E3",
+    "front": "Tipus d'analítica",
+    "back": "Descriptiva, diagnòstica, predictiva i prescriptiva."
+  },
+  {
+    "id": "F-E4-101",
+    "topicId": "E4",
+    "front": "Costos de cerca",
+    "back": "Seqüencial: O(n) · Dicotòmica (taula ordenada): O(log n) · Hash: O(1) mitjà."
+  },
+  {
+    "id": "F-E4-102",
+    "topicId": "E4",
+    "front": "Costos d'ordenació",
+    "back": "Bombolla, selecció, inserció: O(n²) · Mergesort: O(n log n) sempre · Quicksort: O(n log n) mitjà, O(n²) pitjor."
+  },
+  {
+    "id": "F-E4-103",
+    "topicId": "E4",
+    "front": "Algorismes estables",
+    "back": "Inserció, bombolla i mergesort (no ho són quicksort, heapsort ni selecció)."
+  },
+  {
+    "id": "F-E4-104",
+    "topicId": "E4",
+    "front": "Complexitat ciclomàtica",
+    "back": "CC = arestes - nodes + 2 (McCabe)."
+  },
+  {
+    "id": "F-E4-105",
+    "topicId": "E4",
+    "front": "Generacions de llenguatges",
+    "back": "1a màquina · 2a assemblador · 3a alt nivell (C, Java) · 4a propòsit específic (ABAP) · 5a IA (Prolog, Lisp)."
+  },
+  {
+    "id": "F-E4-106",
+    "topicId": "E4",
+    "front": "Mètrica v3 (desenvolupament)",
+    "back": "EVS → ASI → DSI → CSI → IAS."
+  },
+  {
+    "id": "F-E4-107",
+    "topicId": "E4",
+    "front": "Proves",
+    "back": "Capsa blanca (estructura) · capsa negra (funcionalitat) · alfa (entorn del desenvolupador) · beta (entorn del client) · regressió · fum."
+  },
+  {
+    "id": "F-E4-108",
+    "topicId": "E4",
+    "front": "Git bàsic",
+    "back": "init · add · commit -m · status · log · branch · checkout -b · merge · push · pull · clone · tag -a · rm --cached."
+  },
+  {
+    "id": "F-E4-109",
+    "topicId": "E4",
+    "front": "Torres de Hanoi",
+    "back": "2^n - 1 moviments."
+  },
+  {
+    "id": "F-E5-101",
+    "topicId": "E5",
+    "front": "HL7 v2",
+    "back": "Missatges per segments (MSH, PID, PV1...) amb delimitadors | ^ ~ \\ &. Transport típic: MLLP sobre TCP."
+  },
+  {
+    "id": "F-E5-102",
+    "topicId": "E5",
+    "front": "FHIR",
+    "back": "Recursos (Patient, Observation, Encounter...) sobre API REST amb JSON o XML."
+  },
+  {
+    "id": "F-E5-103",
+    "topicId": "E5",
+    "front": "DICOM",
+    "back": "Estàndard d'imatge mèdica: format i protocol (C-STORE, C-FIND, MWL). Port 104 per defecte."
+  },
+  {
+    "id": "F-E5-104",
+    "topicId": "E5",
+    "front": "CDA",
+    "back": "Clinical Document Architecture: documents clínics XML basats en el RIM d'HL7 v3."
+  },
+  {
+    "id": "F-E5-105",
+    "topicId": "E5",
+    "front": "SOAP",
+    "back": "Protocol XML: sobre (envelope) amb capçalera opcional i cos. Normalment sobre HTTP POST. Descripció amb WSDL."
+  },
+  {
+    "id": "F-E5-106",
+    "topicId": "E5",
+    "front": "CORBA",
+    "back": "ORB, IDL, stub/skeleton, POA, DII. Estàndard de l'OMG."
+  },
+  {
+    "id": "F-E5-107",
+    "topicId": "E5",
+    "front": "Estils arquitectònics",
+    "back": "Capes, client-servidor (2, 3 o n nivells), objectes distribuïts, esdeveniments (principi de Hollywood), SOA, microserveis."
+  },
+  {
+    "id": "F-E5-108",
+    "topicId": "E5",
+    "front": "Patrons estructurals",
+    "back": "Façana, adaptador, pont, decorador i proxy."
+  },
+  {
+    "id": "F-E6-101",
+    "topicId": "E6",
+    "front": "Pla director de SI del SISCAT",
+    "back": "Elaborat de febrer de 2017 a febrer de 2018 amb més de 300 participants. Línia 10 'Salut digital' del Pla de salut 2016-2020."
+  },
+  {
+    "id": "F-E6-102",
+    "topicId": "E6",
+    "front": "Historial Electrònic de Salut (HES)",
+    "back": "Model longitudinal i centrat en la persona. Primera transformació: unificació sintàctica, semàntica i tècnica."
+  },
+  {
+    "id": "F-E6-103",
+    "topicId": "E6",
+    "front": "Repositoris centrals del HES",
+    "back": "CDR openEHR · Mestre de pacients FHIR R4 · Servidor terminològic FHIR R4 · Algolia."
+  },
+  {
+    "id": "F-E6-104",
+    "topicId": "E6",
+    "front": "Plataformes transversals",
+    "back": "SIMDCAT (imatge) · PAT-SIMDCAT (patologia, 800 TB) · PROMS · OMIQ-HES · Transaccional terapèutic · CRITIC.CAT."
+  },
+  {
+    "id": "F-E6-105",
+    "topicId": "E6",
+    "front": "Interoperabilitat (PDSIS)",
+    "back": "Síncrona: API REST JSON (FHIR/openEHR) · Asíncrona: EventHub (Kafka) · Microfrontals."
+  },
+  {
+    "id": "F-E6-106",
+    "topicId": "E6",
+    "front": "Anella de Salut",
+    "back": "CIDR 146.219.0.0/16. Serveis d'intranet a la DNS d'XCAT."
+  },
+  {
+    "id": "F-E6-107",
+    "topicId": "E6",
+    "front": "Desplegament (PDSIS)",
+    "back": "Màxim 1 h de commit a producció; mateix artefacte INT → PRE → PRO; com a mínim rolling update."
+  },
+  {
+    "id": "F-E6-108",
+    "topicId": "E6",
+    "front": "Sessió 2024: línies A-G",
+    "back": "A: Historial de Salut de Catalunya · B: ciberseguretat · C: plataformes transversals · D: estacions clíniques · E: necessitats no ajornables · F: HES ambulatori · G: dades."
+  },
+  {
+    "id": "F-E7-101",
+    "topicId": "E7",
+    "front": "ENS",
+    "back": "RD 311/2022. Dimensions: confidencialitat, integritat, traçabilitat, autenticitat i disponibilitat. Categories: bàsica, mitjana i alta."
+  },
+  {
+    "id": "F-E7-102",
+    "topicId": "E7",
+    "front": "Auditoria ENS",
+    "back": "Categories mitjana i alta: almenys cada 2 anys (certificació). Categoria bàsica: autoavaluació i declaració de conformitat."
+  },
+  {
+    "id": "F-E7-103",
+    "topicId": "E7",
+    "front": "Mesures ENS (annex II)",
+    "back": "Marc organitzatiu (org) · marc operacional (op) · mesures de protecció (mp)."
+  },
+  {
+    "id": "F-E7-104",
+    "topicId": "E7",
+    "front": "Notificació de bretxes (RGPD)",
+    "back": "A l'autoritat de control en 72 h; a les persones afectades si el risc és alt."
+  },
+  {
+    "id": "F-E7-105",
+    "topicId": "E7",
+    "front": "Autoritats catalanes",
+    "back": "Agència de Ciberseguretat de Catalunya: Llei 15/2017 · APDCAT: Llei 32/2010."
+  },
+  {
+    "id": "F-E7-106",
+    "topicId": "E7",
+    "front": "Sancions RGPD",
+    "back": "Fins a 20 M€ o el 4% de la facturació mundial. Administracions: apercebiment (LOPDGDD, art. 77)."
+  },
+  {
+    "id": "F-E7-107",
+    "topicId": "E7",
+    "front": "Zero Trust",
+    "back": "Cap connexió és de confiança per defecte: verificar sempre, privilegi mínim i validació de context."
+  },
+  {
+    "id": "F-E7-108",
+    "topicId": "E7",
+    "front": "Còpies 3-2-1",
+    "back": "3 còpies, en 2 suports diferents, 1 fora de les instal·lacions."
+  },
+  {
+    "id": "F-E7-109",
+    "topicId": "E7",
+    "front": "RPO / RTO",
+    "back": "RPO: pèrdua màxima de dades admissible · RTO: temps màxim de recuperació del servei."
+  },
+  {
+    "id": "F-T1-201",
+    "topicId": "T1",
+    "front": "Pla de salut de Catalunya: qui l'aprova i quina vigència té?",
+    "back": "El Govern (Consell Executiu), a proposta del conseller de Salut (art. 62.2 LOSC). Vigència: cinc anys (art. 62.3)."
+  },
+  {
+    "id": "F-T1-202",
+    "topicId": "T1",
+    "front": "Estructura territorial del CatSalut segons la LOSC",
+    "back": "Regions sanitàries (art. 21, equivalen a les àrees de salut de la LGS) → sectors sanitaris (art. 33) → àrees bàsiques de salut (art. 41, amb un EAP i com a mínim un CAP)."
+  },
+  {
+    "id": "F-T1-203",
+    "topicId": "T1",
+    "front": "Naturalesa del CatSalut (art. 4 LOSC)",
+    "back": "Ens públic institucional amb personalitat jurídica pròpia, adscrit al Departament de Salut. Se subjecta en general al dret privat, però al dret públic en relacions amb administracions, patrimoni i règim financer i pressupostari."
+  },
+  {
+    "id": "F-T2-201",
+    "topicId": "T2",
+    "front": "ICS segons la Llei 8/2007 (art. 1, 2.2 i 2.4)",
+    "back": "Empresa pública: entitat de dret públic subjecta al dret privat, amb personalitat jurídica pròpia, adscrita al CatSalut. És mitjà propi i servei tècnic de la Generalitat."
+  },
+  {
+    "id": "F-T2-202",
+    "topicId": "T2",
+    "front": "Òrgans de l'ICS (art. 6 Llei 8/2007)",
+    "back": "Direcció: Consell d'Administració (òrgan superior, art. 7) i director o directora gerent (art. 9, nomenat pel Govern). Participació: Consell General de Participació i consells dels centres. Consell de Participació dels Professionals (art. 6.4)."
+  },
+  {
+    "id": "F-T2-203",
+    "topicId": "T2",
+    "front": "Contracte programa ICS–CatSalut (art. 14)",
+    "back": "Articula la prestació de serveis de l'ICS per compte del CatSalut, amb aprovació prèvia del Govern. Durada màxima: cinc anys."
+  },
+  {
+    "id": "F-T3-201",
+    "topicId": "T3",
+    "front": "Xifres clau de protecció de dades",
+    "back": "Violació de seguretat: notificar en 72 h (art. 33 RGPD). Consentiment de menors: més de 14 anys (art. 7 LOPDGDD). Respondre drets: 1 mes, prorrogable 2 (art. 12.3 RGPD)."
+  },
+  {
+    "id": "F-T3-202",
+    "topicId": "T3",
+    "front": "Prescripció d'infraccions a la LOPDGDD",
+    "back": "Molt greus: 3 anys (art. 72). Greus: 2 anys (art. 73). Lleus: 1 any (art. 74). Les administracions no són multades: s'hi declara la infracció (art. 77)."
+  },
+  {
+    "id": "F-T3-203",
+    "topicId": "T3",
+    "front": "Bloqueig de dades (art. 32 LOPDGDD)",
+    "back": "En rectificar o suprimir dades cal bloquejar-les: identificar-les i reservar-les per impedir-ne el tractament, excepte per posar-les a disposició de jutges, Ministeri Fiscal o administracions competents."
+  },
+  {
+    "id": "F-T4-201",
+    "topicId": "T4",
+    "front": "Personal estatutari temporal (art. 9 i 9 bis Estatut marc)",
+    "back": "Interí: plaça vacant (màx. 3 anys), programes temporals (màx. 3 anys), excés de tasques (màx. 9 mesos en 18). Substitut (art. 9 bis): absències amb reserva de plaça, exempció de guàrdies o reduccions de jornada."
+  },
+  {
+    "id": "F-T4-202",
+    "topicId": "T4",
+    "front": "Temps de treball a l'Estatut marc",
+    "back": "Jornada ordinària: màx. 12 h seguides (art. 51.1). Descans entre jornades: 12 h (art. 51.2). Descans setmanal: mitjana de 24 h més les 12 h diàries, en dos mesos (art. 52). Vacances: 30 dies naturals (art. 53). Ordinària + complementària: 48 h setmanals de mitjana (art. 48.2)."
+  },
+  {
+    "id": "F-T4-203",
+    "topicId": "T4",
+    "front": "Règim disciplinari de l'Estatut marc",
+    "back": "Prescripció de faltes: molt greus 4 anys, greus 2 anys, lleus 6 mesos (art. 72.6). Separació del servei: només per faltes molt greus, i 6 anys sense poder accedir a cap administració (art. 73.1.a)."
+  },
+  {
+    "id": "F-T5-201",
+    "topicId": "T5",
+    "front": "III Acord de condicions de treball del personal estatutari de l'ICS",
+    "back": "Signat a la Mesa Sectorial el 22.11.2023 (CCOO, UGT, MC, SATSE), ratificat pel Govern el 12.12.2023 i publicat al DOGC 9085 (23.1.2024). Vigent fins al 31.12.2027; el II Acord continua vigent en tot allò no contrari."
+  },
+  {
+    "id": "F-T5-202",
+    "topicId": "T5",
+    "front": "Jornada al III Acord de l'ICS",
+    "back": "Torn diürn: 1.599 h anuals efectives. Torn fix de nit: 1.445 h. Personal mèdic i facultatiu: 1.642 h. Màxim ordinària + complementària: 2.187 h/any (48 h/setmana), més fins a 150 h voluntàries."
+  },
+  {
+    "id": "F-T6-201",
+    "topicId": "T6",
+    "front": "Carrera professional a l'ICS (II Acord, 6.1.2)",
+    "back": "Anys de serveis per nivell: N1 ≥ 5, N2 ≥ 11, N3 ≥ 18, N4 ≥ 25. Compten els serveis amb nomenament fix o temporal, i els tres primers anys d'excedència per tenir cura d'un fill."
+  },
+  {
+    "id": "F-T6-202",
+    "topicId": "T6",
+    "front": "DPO a l'ICS (II i III Acord)",
+    "back": "Objectius en cascada, amb indicador i meta; bandes de consecució i ponderació. La part variable no pot superar la fixa. III Acord: hi poden participar els qui treballin més de 175 dies, i no s'hi pot exigir formació fora de la jornada si no hi ha consens."
+  },
+  {
+    "id": "F-T8-201",
+    "topicId": "T8",
+    "front": "Formes de violència masclista (art. 4 Llei 5/2008, vigent)",
+    "back": "Física, psicològica, sexual, obstètrica i drets sexuals i reproductius, econòmica, digital, de segon ordre (contra qui dona suport a les víctimes) i vicària (contra els fills per fer mal a la mare)."
+  },
+  {
+    "id": "F-T8-202",
+    "topicId": "T8",
+    "front": "Àmbits de la violència masclista (art. 5 Llei 5/2008, vigent)",
+    "back": "Parella, familiar, laboral, social o comunitari, digital, institucional, vida política i esfera pública, i educatiu."
+  },
+  {
+    "id": "F-T11-201",
+    "topicId": "T11",
+    "front": "Terminis clau de la Llei 39/2015",
+    "back": "Esmena de la sol·licitud: 10 dies (art. 68). Resoldre sense termini fixat: 3 mesos (art. 21.3). Ampliació: fins a la meitat (art. 32). Notificació electrònica rebutjada: 10 dies naturals (art. 43.2)."
+  },
+  {
+    "id": "F-T11-202",
+    "topicId": "T11",
+    "front": "Recursos administratius (Llei 39/2015)",
+    "back": "Alçada: interposar en 1 mes i resoldre en 3 mesos (art. 122). Reposició: interposar en 1 mes i resoldre en 1 mes (art. 124). Silenci en procediments a sol·licitud: estimatori com a regla general (art. 24.1)."
+  },
+  {
+    "id": "F-E5-201",
+    "topicId": "E5",
+    "front": "Arquitectura de tres nivells (IBM)",
+    "back": "Presentació, aplicació (lògica) i dades. Tota la comunicació passa pel nivell d'aplicació. Capa = divisió funcional; nivell = divisió funcional en infraestructura separada."
+  },
+  {
+    "id": "F-E5-202",
+    "topicId": "E5",
+    "front": "Tipologia de continguts multimèdia (IOC)",
+    "back": "Discret (estàtic) o continu (amb moviment); capturat (del món real) o de síntesi (creat). Text: discret i de síntesi. Foto: discret i capturat. Vídeo gravat: continu i capturat. Animació: continu i de síntesi."
+  },
+  {
+    "id": "F-E6-201",
+    "topicId": "E6",
+    "front": "Interoperabilitat sanitària a Catalunya (TIC Salut Social)",
+    "back": "Compartir informació entre sistemes sense perdre'n el significat. Estàndards: HL7 FHIR, SNOMED CT (extensió catalana del CatSalut), LOINC, IHE, DICOM i OpenEHR. Els OID identifiquen objectes de manera única per a la interoperabilitat semàntica."
+  }
+]

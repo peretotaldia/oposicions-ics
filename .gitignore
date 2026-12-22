@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.claude/
+*.log
+.env*
+
+# Documents font: tenen drets d'autor i només s'usen en local per generar preguntes
+docs/**
+!docs/README.md
