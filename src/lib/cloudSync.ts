@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { CaseAttempt, FlashcardStat, QuestionStat } from '../types';
 import type { ActicItemStat } from '../types/actic';
-import { pickData, sanitizeData, useStudyStore, type StudyData } from '../store/useStudyStore';
+import { dropTestsUntil, pickData, sanitizeData, useStudyStore, type StudyData } from '../store/useStudyStore';
 import { buildBackup, parseBackup } from './backup';
 
 /**
@@ -207,10 +207,14 @@ function unionById<T extends { id: string }>(preferred: T[], other: T[]): T[] {
   return Array.from(map.values());
 }
 
-/** Combina dos estats sense perdre respostes. `preferred` mana en preferències i valors únics. */
-export function mergeData(preferred: StudyData, other: StudyData): StudyData {
+/** Combina dos estats sense perdre respostes, tret de les esborrades. El primer mana en preferències i valors únics. */
+export function mergeData(a: StudyData, b: StudyData): StudyData {
+  const testsResetAt = newer(a.testsResetAt, b.testsResetAt) ? a.testsResetAt : b.testsResetAt;
+  const preferred = dropTestsUntil(a, testsResetAt);
+  const other = dropTestsUntil(b, testsResetAt);
   return sanitizeData({
     ...preferred,
+    testsResetAt,
     questionStats: mergeRecord(preferred.questionStats, other.questionStats, pickQuestionStat),
     flashcardStats: mergeRecord(preferred.flashcardStats, other.flashcardStats, pickFlashcardStat),
     completedTasks: { ...other.completedTasks, ...preferred.completedTasks },

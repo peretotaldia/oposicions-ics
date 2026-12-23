@@ -47,7 +47,7 @@ export function DataView() {
   const importContent = useStudyStore((s) => s.importContent);
   const removeCustomContent = useStudyStore((s) => s.removeCustomContent);
   const restoreBackup = useStudyStore((s) => s.restoreBackup);
-  const clearHistory = useStudyStore((s) => s.clearHistory);
+  const clearTests = useStudyStore((s) => s.clearTests);
   const resetAll = useStudyStore((s) => s.resetAll);
 
   const backupInput = useRef<HTMLInputElement>(null);
@@ -252,13 +252,19 @@ export function DataView() {
                   variant="secondary"
                   size="sm"
                   onClick={() => {
-                    if (window.confirm('Esborrar l\'historial de resultats de tests? Les estadístiques per pregunta es mantenen.')) {
-                      clearHistory();
-                      toast('Historial de tests esborrat.', 'info');
+                    if (
+                      window.confirm(
+                        'S\'esborraran els resultats dels tests, les respostes que has marcat i els errors. Es conserven els supòsits, les notes personals, el pla, les flashcards i l\'ACTIC. No es pot desfer. Vols continuar?',
+                      )
+                    ) {
+                      clearTests();
+                      const { session, discard } = useTestStore.getState();
+                      if (session?.config.exercise !== 'suposits') discard();
+                      toast('Tests i respostes esborrats. Comences de zero.', 'success');
                     }
                   }}
                 >
-                  Esborrar historial de tests
+                  Esborrar tests i respostes
                 </Button>
                 <Button
                   variant="danger"

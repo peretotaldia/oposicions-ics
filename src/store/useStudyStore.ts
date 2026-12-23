@@ -15,7 +15,7 @@ import type {
   ThemeMode,
 } from '../types';
 import type { ActicData, ActicExamLevel, ActicExamResult } from '../types/actic';
-import { STUDY_PLAN } from '../lib/data';
+import { CASE_QUESTIONS, STUDY_PLAN } from '../lib/data';
 import { CRITERIA_VERSION, DEFAULT_PENALTY, DONE_STATUSES, isActicLevel } from '../lib/scoring';
 
 export const STORAGE_KEY = 'ics-c1-158-store';
@@ -34,6 +34,8 @@ export interface StudyData {
   customQuestions: Question[];
   customFlashcards: Flashcard[];
   testHistory: TestResultSummary[];
+  /** Darrer cop que s'han esborrat els tests (ISO). En sincronitzar, el que sigui anterior no torna. */
+  testsResetAt: string | null;
   /** Darrer resultat de cada supòsit pràctic. */
   caseAttempts: Record<string, CaseAttempt>;
   /** Apartat ACTIC: progrés separat del de les oposicions. */
@@ -55,7 +57,7 @@ interface StudyActions {
   setCourseStatus: (courseId: string, status: CourseStatus) => void;
   updateSimulator: (patch: Partial<SimulatorState>) => void;
   addTestResult: (result: TestResultSummary) => void;
-  clearHistory: () => void;
+  clearTests: () => void;
   setCaseResults: (results: Record<string, CaseResult>) => void;
   setActicLevel: (level: ActicExamLevel) => void;
   recordActic: (results: { id: string; fraction: number }[]) => void;
@@ -106,6 +108,7 @@ export function createInitialData(): StudyData {
     customQuestions: [],
     customFlashcards: [],
     testHistory: [],
+    testsResetAt: null,
     caseAttempts: {},
     actic: { level: 'mitja', stats: {}, history: [], steps: {} },
     theme: 'system',
@@ -139,6 +142,7 @@ export function sanitizeData(partial: Partial<StudyData> | undefined | null): St
     customQuestions: Array.isArray(partial.customQuestions) ? partial.customQuestions : [],
     customFlashcards: Array.isArray(partial.customFlashcards) ? partial.customFlashcards : [],
     testHistory: Array.isArray(partial.testHistory) ? partial.testHistory : [],
+    testsResetAt: partial.testsResetAt ?? null,
     caseAttempts: partial.caseAttempts && typeof partial.caseAttempts === 'object' ? partial.caseAttempts : {},
     actic: {
       level: partial.actic?.level === 'avancat' ? 'avancat' : 'mitja',
@@ -175,6 +179,19 @@ function migrateSimulator(sim: SimulatorState, raw: Partial<SimulatorState> | un
   };
 }
 
+const CASE_QUESTION_IDS = new Set(CASE_QUESTIONS.map((q) => q.id));
+
+/** Treu els tests i les respostes fins a `resetAt`. Conserva els supòsits i les notes personals. */
+export function dropTestsUntil<T extends Pick<StudyData, 'questionStats' | 'testHistory'>>(data: T, resetAt: string | null): T {
+  if (!resetAt) return data;
+  const questionStats: Record<string, QuestionStat> = {};
+  for (const [id, stat] of Object.entries(data.questionStats)) {
+    if (CASE_QUESTION_IDS.has(id) || (stat.lastAnswered ?? '') > resetAt) questionStats[id] = stat;
+    else if (stat.note) questionStats[id] = { ...emptyQuestionStat(), note: stat.note };
+  }
+  return { ...data, questionStats, testHistory: data.testHistory.filter((h) => h.exercise === 'suposits' || h.date > resetAt) };
+}
+
 export function pickData(state: StudyStore): StudyData {
   return {
     questionStats: state.questionStats,
@@ -185,6 +202,7 @@ export function pickData(state: StudyStore): StudyData {
     customQuestions: state.customQuestions,
     customFlashcards: state.customFlashcards,
     testHistory: state.testHistory,
+    testsResetAt: state.testsResetAt,
     caseAttempts: state.caseAttempts,
     actic: state.actic,
     theme: state.theme,
@@ -296,7 +314,12 @@ export const useStudyStore = create<StudyStore>()(
 
       addTestResult: (result) => set((s) => ({ testHistory: [result, ...s.testHistory].slice(0, MAX_HISTORY) })),
 
-      clearHistory: () => set({ testHistory: [] }),
+      clearTests: () =>
+        set((s) => {
+          const testsResetAt = new Date().toISOString();
+          const { questionStats, testHistory } = dropTestsUntil(s, testsResetAt);
+          return { questionStats, testHistory, testsResetAt };
+        }),
 
       setCaseResults: (results) =>
         set((s) => {
