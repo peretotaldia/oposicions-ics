@@ -46,6 +46,15 @@ html {
 
 body {
   @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  /* Els identificadors i les sentències llargues salten de línia en comptes de sortir de la pantalla */
+  overflow-wrap: break-word;
+}
+
+/* Per defecte, una columna de graella no es fa més estreta que el seu contingut i en mòbil surt de la pantalla */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
 }
 
 /* ---------- Targeta 3D de les flashcards ---------- */

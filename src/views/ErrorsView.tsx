@@ -10,11 +10,12 @@ import { Select } from '../components/ui/Select';
 import { Toggle } from '../components/ui/Toggle';
 import { EmptyState } from '../components/ui/EmptyState';
 import { TopicTag } from '../components/ui/TopicTag';
-import { useAllQuestions, useFailedQuestions, type FailedEntry } from '../store/selectors';
+import { useFailedQuestions, useQuestionPool, type FailedEntry } from '../store/selectors';
 import { AUTO_MASTER_STREAK, useStudyStore } from '../store/useStudyStore';
 import { toast } from '../store/useToastStore';
 import { useStartTest } from '../hooks/useStartTest';
 import { TOPICS } from '../lib/data';
+import { CaseStatement } from './test/CaseStatement';
 import { cn, formatDate } from '../lib/utils';
 
 type Tab = 'pendents' | 'dominades';
@@ -22,7 +23,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 export function ErrorsView() {
   const failed = useFailedQuestions();
-  const all = useAllQuestions();
+  const all = useQuestionPool();
   const stats = useStudyStore((s) => s.questionStats);
   const autoMaster = useStudyStore((s) => s.autoMaster);
   const setAutoMaster = useStudyStore((s) => s.setAutoMaster);
@@ -67,7 +68,7 @@ export function ErrorsView() {
         title="Document d'errors"
         description="Totes les preguntes que has fallat, ordenades de més a menys errors acumulats. Afegeix-hi notes i repassa-les fins dominar-les."
         actions={
-          <Button icon={Play} onClick={startErrorsTest} disabled={failedFilteredCount === 0}>
+          <Button icon={Play} onClick={startErrorsTest} disabled={failedFilteredCount === 0} className="max-sm:h-auto max-sm:min-h-10 max-sm:max-w-full max-sm:py-2">
             Fer test només amb les meves preguntes fallades
           </Button>
         }
@@ -166,6 +167,7 @@ function ErrorItem({ rank, question: q, stat, mastered }: { rank: number; questi
         <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">Últim intent: {formatDate(stat.lastAnswered)}</span>
       </div>
 
+      {q.caseId && <CaseStatement caseId={q.caseId} className="mt-3" />}
       <p className="mt-3 font-medium leading-relaxed text-slate-900 dark:text-white">{q.question}</p>
 
       <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 dark:border-emerald-500/30 dark:bg-emerald-500/5">

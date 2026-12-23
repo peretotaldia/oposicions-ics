@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import type { ActicLevel, Flashcard, Question, QuestionStat } from '../types';
-import { BASE_FLASHCARDS, BASE_QUESTIONS, CASES, mergeById, STUDY_PLAN, TOPICS } from '../lib/data';
-import { computeCourseHours, computePlanProgress, isFailed } from '../lib/progress';
-import { caseScore50, computeScore, isActicLevel } from '../lib/scoring';
+import type { Flashcard, Question, QuestionStat } from '../types';
+import { BASE_FLASHCARDS, BASE_QUESTIONS, CASES, CASE_QUESTIONS, mergeById, TOPICS } from '../lib/data';
+import { acticLevelObtained, computeCourseHours, computePlanProgress, isFailed } from '../lib/progress';
+import { computeScore } from '../lib/scoring';
+import { round } from '../lib/utils';
 import { useStudyStore } from './useStudyStore';
 
 /** Banc de preguntes complet (inicial + importades). */
@@ -11,16 +12,16 @@ export function useAllQuestions(): Question[] {
   return useMemo(() => mergeById(BASE_QUESTIONS, custom), [custom]);
 }
 
+/** Banc de preguntes més les dels supòsits, per a errors i rendiment. */
+export function useQuestionPool(): Question[] {
+  const all = useAllQuestions();
+  return useMemo(() => [...all, ...CASE_QUESTIONS], [all]);
+}
+
 /** Totes les flashcards (inicials + importades). */
 export function useAllFlashcards(): Flashcard[] {
   const custom = useStudyStore((s) => s.customFlashcards);
   return useMemo(() => mergeById(BASE_FLASHCARDS, custom), [custom]);
-}
-
-export function useCourseHours() {
-  const courseStatus = useStudyStore((s) => s.courseStatus);
-  const acticStatus = useStudyStore((s) => s.acticStatus);
-  return useMemo(() => computeCourseHours(courseStatus, acticStatus), [courseStatus, acticStatus]);
 }
 
 export function usePlanProgress() {
@@ -28,33 +29,37 @@ export function usePlanProgress() {
   return useMemo(() => computePlanProgress(completed), [completed]);
 }
 
-/** Nivell d'ACTIC previst al pla de mèrits. */
-const PLAN_ACTIC_LEVEL: ActicLevel = isActicLevel(STUDY_PLAN.meritsPlan.actic.targetLevel)
-  ? STUDY_PLAN.meritsPlan.actic.targetLevel
-  : 'avancat';
-
-/** Puntuació del simulador amb hores i ACTIC sincronitzats amb el pla si cal. */
-export function useScore() {
-  const sim = useStudyStore((s) => s.simulator);
-  const hours = useCourseHours();
-  return useMemo(
-    () => computeScore(sim, { hours: hours.done, acticLevel: hours.acticDone ? PLAN_ACTIC_LEVEL : 'cap' }),
-    [sim, hours],
-  );
+export function useCourseHours() {
+  const courseStatus = useStudyStore((s) => s.courseStatus);
+  return useMemo(() => computeCourseHours(courseStatus), [courseStatus]);
 }
 
-/** Mitjana (sobre 50) dels supòsits pràctics autoavaluats. */
+/** Puntuació del simulador, amb les hores i l'ACTIC del pla si hi està sincronitzat. */
+export function useScore() {
+  const sim = useStudyStore((s) => s.simulator);
+  const steps = useStudyStore((s) => s.actic.steps);
+  const { done } = useCourseHours();
+  return useMemo(() => computeScore(sim, { hours: done, acticLevel: acticLevelObtained(steps) }), [sim, steps, done]);
+}
+
+const average = (values: number[]) => (values.length ? round(values.reduce((a, b) => a + b, 0) / values.length, 1) : null);
+
+/** Mitjana (sobre 50) del darrer resultat de cada supòsit pràctic. */
 export function useCasesAverage(): { avg: number | null; count: number } {
   const attempts = useStudyStore((s) => s.caseAttempts);
   return useMemo(() => {
-    const scores: number[] = [];
-    for (const c of CASES) {
-      const a = attempts[c.id];
-      if (a?.revealed) scores.push(caseScore50(c, a));
-    }
-    if (scores.length === 0) return { avg: null, count: 0 };
-    return { avg: Math.round((scores.reduce((x, y) => x + y, 0) / scores.length) * 10) / 10, count: scores.length };
+    const scores = CASES.flatMap((c) => attempts[c.id]?.result?.score50 ?? []);
+    return { avg: average(scores), count: scores.length };
   }, [attempts]);
+}
+
+/** Mitjana (sobre 50) dels últims cinc tests de l'exercici 1. */
+export function useRecentTestAverage(): { avg: number | null; count: number } {
+  const history = useStudyStore((s) => s.testHistory);
+  return useMemo(() => {
+    const recent = history.filter((h) => h.exercise !== 'suposits').slice(0, 5);
+    return { avg: average(recent.map((h) => h.score50)), count: recent.length };
+  }, [history]);
 }
 
 export interface FailedEntry {
@@ -64,7 +69,7 @@ export interface FailedEntry {
 
 /** Preguntes fallades no dominades, de més a menys errors acumulats. */
 export function useFailedQuestions(): FailedEntry[] {
-  const questions = useAllQuestions();
+  const questions = useQuestionPool();
   const stats = useStudyStore((s) => s.questionStats);
   return useMemo(() => {
     const list: FailedEntry[] = [];
@@ -91,7 +96,7 @@ export interface TopicPerformance {
 }
 
 export function useTopicPerformance(): TopicPerformance[] {
-  const questions = useAllQuestions();
+  const questions = useQuestionPool();
   const stats = useStudyStore((s) => s.questionStats);
   return useMemo(() => {
     const map = new Map<string, TopicPerformance>(

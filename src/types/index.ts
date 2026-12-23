@@ -20,6 +20,8 @@ export interface Question {
   correctIndex: number;
   explanation: string;
   reference?: string;
+  /** Pregunta d'un supòsit pràctic: es mostra amb l'enunciat del cas. */
+  caseId?: string;
 }
 
 export interface Flashcard {
@@ -34,6 +36,10 @@ export interface StudyTask {
   label: string;
   hours: number;
   topicIds: string[];
+  /** «suposits»: només els supòsits de caseIds · «prova»: prova completa. */
+  kind?: 'suposits' | 'prova';
+  /** Supòsits de la sessió, a més del test si no hi ha `kind`. */
+  caseIds?: string[];
 }
 
 export interface StudyWeek {
@@ -63,7 +69,7 @@ export interface StudyPlan {
   targetHoursPerWeek: number;
   meritsPlan: {
     courses: Course[];
-    actic: { targetMonth: number; targetLevel: string; status: CourseStatus };
+    actic: { targetMonth: number; targetLevel: string };
     catalan: { level: string; status: string };
   };
   months: StudyMonth[];
@@ -99,6 +105,7 @@ export interface SimulatorState {
   ex1: number;
   ex2: number;
   courseHours: number;
+  /** Agafa les hores i l'ACTIC del que hi ha marcat al pla. */
   syncWithPlan: boolean;
   /** Punts d'experiència (0-30). Es pot calcular a partir dels mesos treballats. */
   experience: number;
@@ -119,6 +126,8 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export type TestMode = 'practica' | 'examen';
 export type Penalty = 0 | 0.25 | 0.33;
 export type TestSource = 'tots' | 'errors' | 'noves';
+/** Exercici 1 (test), exercici 2 (supòsits) o tots dos alhora (prova). */
+export type Exercise = 'test' | 'suposits' | 'prova';
 
 export interface TestConfig {
   block: BlockFilter;
@@ -128,6 +137,10 @@ export interface TestConfig {
   penalty: Penalty;
   source: TestSource;
   minutesPerQuestion: number;
+  /** Si no hi és, és un test del banc. */
+  exercise?: Exercise;
+  /** Marca que la penalització ja segueix els criteris publicats el 22/12/2026. */
+  criteria?: number;
 }
 
 export interface TestResultSummary {
@@ -146,6 +159,7 @@ export interface TestResultSummary {
   score100: number;
   apte: boolean;
   durationSec: number;
+  exercise?: Exclude<Exercise, 'prova'>;
 }
 
 // ---------- Supòsits pràctics (exercici 2) ----------
@@ -153,27 +167,32 @@ export interface TestResultSummary {
 export interface CaseTask {
   id: string;
   prompt: string;
-  points: number;
   modelAnswer: string;
-  /** Punts clau que ha de contenir una bona resposta (autoavaluació). */
-  keyPoints: string[];
 }
 
 export interface PracticalCase {
   id: string;
   title: string;
   topicIds: string[];
-  minutes: number;
   context: string;
+  questions: Omit<Question, 'block' | 'caseId'>[];
+  /** Solució desenvolupada, per estudiar el cas a fons. */
   tasks: CaseTask[];
 }
 
+export interface CaseResult {
+  date: string;
+  correct: number;
+  wrong: number;
+  total: number;
+  score50: number;
+}
+
 export interface CaseAttempt {
+  /** Respostes escrites amb el format anterior al 23/12/2026: es conserven i es poden llegir. */
   answers: Record<string, string>;
-  /** taskId -> punts clau marcats com a presents a la resposta */
-  checks: Record<string, boolean[]>;
-  revealed: boolean;
-  startedAt: string | null;
+  /** Darrer resultat del cas en format test. */
+  result?: CaseResult;
   updatedAt: string | null;
 }
 

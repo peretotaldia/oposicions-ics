@@ -6,17 +6,19 @@ import { Toggle } from '../components/ui/Toggle';
 import { Button } from '../components/ui/Button';
 import { Segmented } from '../components/ui/Segmented';
 import { ScoreChart } from '../components/ScoreChart';
-import { useCasesAverage, useCourseHours, useScore } from '../store/selectors';
+import { useCasesAverage, useCourseHours, useRecentTestAverage, useScore } from '../store/selectors';
 import { createInitialData, useStudyStore } from '../store/useStudyStore';
-import { ACTIC_OPTIONS, ACTIC_POINTS, experiencePoints, SCORING } from '../lib/scoring';
+import { acticLevelObtained } from '../lib/progress';
+import { ACTIC_OPTIONS, experiencePoints, SCORING } from '../lib/scoring';
 import type { ActicLevel } from '../types';
 import { cn, fmt, round } from '../lib/utils';
 
 export function SimulatorView() {
   const sim = useStudyStore((s) => s.simulator);
   const update = useStudyStore((s) => s.updateSimulator);
-  const history = useStudyStore((s) => s.testHistory);
+  const tests = useRecentTestAverage();
   const hours = useCourseHours();
+  const planActic = acticLevelObtained(useStudyStore((s) => s.actic.steps));
   const score = useScore();
   const cases = useCasesAverage();
 
@@ -25,10 +27,6 @@ export function SimulatorView() {
     const other = Math.max(0, Math.floor(patch.expMonthsOther ?? sim.expMonthsOther));
     update({ expMonthsICS: ics, expMonthsOther: other, experience: experiencePoints(ics, other) });
   };
-  const syncedActic: ActicLevel = (Object.entries(ACTIC_POINTS).find(([, v]) => v === score.actic)?.[0] as ActicLevel) ?? 'cap';
-
-  const recent = history.slice(0, 5);
-  const avgRecent = recent.length > 0 ? round(recent.reduce((a, h) => a + h.score50, 0) / recent.length, 1) : null;
 
   const [lo, hi] = SCORING.targetBand;
   const band =
@@ -72,7 +70,7 @@ export function SimulatorView() {
             {band === 'eliminat' && 'Algun exercici per sota de 25/50.'}
             {band === 'sota' && `Et falten ${fmt(round(lo - score.total, 2))} pts per a la franja objectiu.`}
             {band === 'dins' && `Dins la franja objectiu (${lo}–${hi}).`}
-            {band === 'sobre' && `Per sobre de la franja objectiu (${lo}–${hi}). 👏`}
+            {band === 'sobre' && `Per sobre de la franja objectiu (${lo}–${hi}).`}
           </div>
         </div>
       </div>
@@ -103,13 +101,13 @@ export function SimulatorView() {
                   onChange={(ex2) => update({ ex2 })}
                   hint={<ExerciseHint ok={score.ex2Apte} />}
                 />
-                {avgRecent !== null && (
+                {tests.avg !== null && (
                   <button
                     type="button"
-                    onClick={() => update({ ex1: avgRecent })}
+                    onClick={() => update({ ex1: tests.avg ?? sim.ex1 })}
                     className="flex items-center gap-1.5 text-left text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                   >
-                    <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden /> Usar la mitjana dels últims {recent.length} tests a l'Ex. 1 ({fmt(avgRecent)}/50)
+                    <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden /> Usar {tests.count === 1 ? "la nota de l'últim test" : `la mitjana dels últims ${tests.count} tests`} a l'Ex. 1 ({fmt(tests.avg)}/50)
                   </button>
                 )}
                 {cases.avg !== null && (
@@ -118,7 +116,7 @@ export function SimulatorView() {
                     onClick={() => update({ ex2: cases.avg ?? sim.ex2 })}
                     className="flex items-center gap-1.5 text-left text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                   >
-                    <BriefcaseMedical className="h-3.5 w-3.5 shrink-0" aria-hidden /> Usar la mitjana de {cases.count} supòsit(s) autoavaluat(s) a l'Ex. 2 ({fmt(cases.avg)}/50)
+                    <BriefcaseMedical className="h-3.5 w-3.5 shrink-0" aria-hidden /> Usar la mitjana dels teus supòsits a l'Ex. 2 ({fmt(cases.avg)}/50)
                   </button>
                 )}
               </div>
@@ -131,17 +129,17 @@ export function SimulatorView() {
                   checked={sim.syncWithPlan}
                   onChange={(syncWithPlan) => update({ syncWithPlan })}
                   label="Sincronitzar amb el Pla"
-                  description="Hores dels cursos acabats o amb diploma i estat de l'ACTIC."
+                  description="Agafa les hores dels cursos acabats i els certificats ACTIC que hi tens marcats."
                 />
                 <Slider
                   id="sim-hours"
                   label="Hores de formació continuada"
                   value={sim.syncWithPlan ? hours.done : sim.courseHours}
+                  disabled={sim.syncWithPlan}
                   max={SCORING.trainingMaxHours}
                   step={5}
                   suffix=" h"
                   color="var(--viz-training)"
-                  disabled={sim.syncWithPlan}
                   onChange={(courseHours) => update({ courseHours })}
                   hint={`${fmt(score.training)} pts · ${String(SCORING.trainingRate).replace('.', ',')} pts/h (màx. ${SCORING.trainingMaxPoints} pts)`}
                 />
@@ -185,18 +183,14 @@ export function SimulatorView() {
                   <Segmented<ActicLevel>
                     ariaLabel="Nivell d'ACTIC"
                     size="sm"
-                    value={sim.syncWithPlan ? syncedActic : sim.acticLevel}
+                    value={sim.syncWithPlan ? planActic : sim.acticLevel}
                     options={ACTIC_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
                     onChange={(acticLevel) => {
                       if (!sim.syncWithPlan) update({ acticLevel });
                     }}
                   />
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {sim.syncWithPlan
-                      ? hours.acticDone
-                        ? "Segons el Pla: ACTIC acabat (nivell objectiu)."
-                        : "Segons el Pla: encara no acabat. Desactiva la sincronització per triar-lo."
-                      : 'Bàsic 0,5 · Mitjà 0,8 · Avançat 1 punt.'}
+                    {sim.syncWithPlan ? 'Segons els certificats marcats al Pla. Desactiva la sincronització per triar-lo.' : 'Bàsic 0,5 · Mitjà 0,8 · Avançat 1 punt.'}
                   </p>
                 </div>
                 <Toggle
@@ -227,7 +221,7 @@ export function SimulatorView() {
               <Row k="Català C1 · ACTIC" v={`${fmt(score.catalan)} + ${fmt(score.actic)} / 2`} />
               <Row k="Superació sense plaça" v={`${fmt(score.others)} / ${SCORING.othersMax}`} />
               <Row k="Experiència per mes" v="ICS 0,358 · altres 0,179 (màx. 15)" />
-              <Row k="Errors al test" v="Ho decideix el tribunal: pot ser −¼" />
+              <Row k="Errors al test" v="−¼ per defecte" />
               <Row k="Sostre accessible del pla" v={`${SCORING.planCeiling} pts (100 + 13 + 1 + 1)`} />
               <Row k="Franja objectiu" v={`${lo}–${hi} pts`} />
             </dl>

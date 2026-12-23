@@ -1,4 +1,5 @@
 import type { StudyTask, TestConfig } from '../types';
+import { COUNT_OPTIONS } from './testBuilder';
 
 /** Dedueix una configuració de test raonable a partir del text d'una sessió del pla. */
 export function presetForTask(task: StudyTask): Partial<TestConfig> {
@@ -12,7 +13,7 @@ export function presetForTask(task: StudyTask): Partial<TestConfig> {
   const n = label.match(/(\d+)\s*preguntes/);
   if (n) {
     const value = Number(n[1]);
-    preset.count = value <= 10 ? 10 : value <= 20 ? 20 : value <= 30 ? 30 : 50;
+    preset.count = COUNT_OPTIONS.find((o) => o >= value) ?? 100;
   }
   return preset;
 }

@@ -22,7 +22,7 @@ import { Card } from '../../components/ui/Card';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { Segmented } from '../../components/ui/Segmented';
-import { ActicGuide, MeritNotice } from './ActicGuide';
+import { ActicGuide } from './ActicGuide';
 import { ActicResults, ActicRunner } from './ActicRunner';
 import { ActicSyllabus } from './ActicSyllabus';
 
@@ -63,7 +63,6 @@ function Summary({ level }: { level: ActicExamLevel }) {
   const needsMitja = level === 'avancat' && !steps['mitja:certificat'];
   return (
     <div className="space-y-6">
-      <MeritNotice />
       {needsMitja && (
         <p className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           Per presentar-te a l'avançat necessites tenir abans el certificat de nivell mitjà o un d'equivalent.

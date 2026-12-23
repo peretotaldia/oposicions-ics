@@ -46,7 +46,7 @@ function BarRow({ label, sublabel, values, highlight }: RowProps) {
         <div className={cn('text-sm', highlight ? 'font-semibold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-300')}>
           {label}
         </div>
-        {sublabel && <div className="text-xs text-slate-500 dark:text-slate-400">{sublabel}</div>}
+        {sublabel && <div className="text-xs text-slate-500 max-sm:hidden dark:text-slate-400">{sublabel}</div>}
         <div className="text-sm font-semibold tabular-nums text-slate-900 @lg:hidden dark:text-white">{fmt(total)}</div>
       </div>
       <div className="relative h-8" onMouseLeave={() => setHover(null)}>

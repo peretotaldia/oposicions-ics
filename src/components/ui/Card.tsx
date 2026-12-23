@@ -33,7 +33,7 @@ export function Card({ title, subtitle, icon: Icon, actions, children, className
               {subtitle && <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
             </div>
           </div>
-          {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       <div className={cn('p-5', bodyClassName)}>{children}</div>

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, CircleCheck, CircleMinus, CircleX, Clock, NotebookPen, RotateCcw, Settings2, Target } from 'lucide-react';
+import { BookOpen, CircleCheck, CircleMinus, CircleX, NotebookPen, RotateCcw, Settings2, Target } from 'lucide-react';
+import type { TestResultSummary } from '../../types';
 import type { TestSession } from '../../store/useTestStore';
+import { CaseStatement } from './CaseStatement';
 import { useTestStore } from '../../store/useTestStore';
 import { useStartTest } from '../../hooks/useStartTest';
 import { navigate } from '../../hooks/useHashRoute';
@@ -9,16 +11,17 @@ import { Card } from '../../components/ui/Card';
 import { Segmented } from '../../components/ui/Segmented';
 import { TopicTag } from '../../components/ui/TopicTag';
 import { SCORING } from '../../lib/scoring';
-import { cn, fmt, formatDuration } from '../../lib/utils';
+import { cn, fmt, formatDuration, round } from '../../lib/utils';
 
 type ReviewFilter = 'tots' | 'errors' | 'blanc' | 'encerts';
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 export function TestResults({ session }: { session: TestSession }) {
-  const result = session.result!;
+  const results = session.results!;
+  const { exercise, mode, penalty } = session.config;
   const discard = useTestStore((s) => s.discard);
-  const { startWithConfig, startWithQuestions } = useStartTest();
-  const [filter, setFilter] = useState<ReviewFilter>(result.wrong > 0 ? 'errors' : 'tots');
+  const { startCases, startFullExam, startWithConfig, startWithQuestions } = useStartTest();
+  const [filter, setFilter] = useState<ReviewFilter>(results.some((r) => r.wrong > 0) ? 'errors' : 'tots');
 
   const items = useMemo(
     () =>
@@ -32,24 +35,34 @@ export function TestResults({ session }: { session: TestSession }) {
 
   const visible = filter === 'tots' ? items : items.filter((it) => it.status === filter);
   const wrongQuestions = items.filter((it) => it.status !== 'encerts').map((it) => it.q);
-  const net = result.correct - result.wrong * result.penalty;
+  const countOf = (status: ReviewFilter) => items.filter((it) => it.status === status).length;
+  const examScore = results.reduce((a, r) => a + r.score50, 0);
+  const examApte = results.every((r) => r.apte);
+
+  const repeat = () => {
+    if (exercise === 'prova') startFullExam();
+    else if (exercise === 'suposits') startCases([...new Set(session.questions.flatMap((q) => q.caseId ?? []))], mode);
+    else startWithConfig({ ...session.config });
+  };
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Resultats del test</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            {exercise === 'prova' ? 'Resultat de la prova completa' : exercise === 'suposits' ? 'Resultat dels supòsits' : 'Resultats del test'}
+          </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {result.mode === 'examen' ? 'Mode examen' : 'Mode pràctica'} · {result.total} preguntes · penalització{' '}
-            {result.penalty === 0 ? '0' : `−${fmt(result.penalty)}`}
+            {mode === 'examen' ? 'Mode examen' : 'Mode pràctica'} · {items.length} preguntes · penalització {penalty === 0 ? '0' : `−${fmt(penalty)}`} ·{' '}
+            {formatDuration(results[0].durationSec)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" icon={Settings2} onClick={discard}>
-            Nou test
+            Tancar
           </Button>
-          <Button variant="secondary" icon={RotateCcw} onClick={() => startWithConfig({ ...session.config })}>
-            Repetir configuració
+          <Button variant="secondary" icon={RotateCcw} onClick={repeat}>
+            {exercise === 'prova' ? 'Fer-ne una altra' : exercise === 'suposits' ? 'Repetir' : 'Repetir configuració'}
           </Button>
           {wrongQuestions.length > 0 && (
             <Button icon={Target} onClick={() => startWithQuestions(wrongQuestions, { ...session.config, mode: 'practica', source: 'tots' })}>
@@ -59,49 +72,19 @@ export function TestResults({ session }: { session: TestSession }) {
         </div>
       </div>
 
-      {/* Resum de la nota */}
-      <div className="grid gap-4 md:grid-cols-[1.2fr_1fr]">
-        <div
-          className={cn(
-            'rounded-2xl border p-6',
-            result.apte
-              ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-500/5'
-              : 'border-rose-200 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-500/5',
-          )}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="text-sm font-medium text-slate-600 dark:text-slate-400">Puntuació (Exercici sobre 50)</div>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-5xl font-bold tabular-nums text-slate-900 dark:text-white">{fmt(result.score50)}</span>
-                <span className="text-xl text-slate-500 dark:text-slate-400">/ 50</span>
-              </div>
-              <div className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Equivalent a <strong className="tabular-nums">{fmt(result.score100)}</strong> / 100
-              </div>
-            </div>
-            <span
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-base font-bold',
-                result.apte ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white',
-              )}
-            >
-              {result.apte ? <CircleCheck className="h-5 w-5" /> : <CircleX className="h-5 w-5" />}
-              {result.apte ? 'Apte' : 'Eliminat'}
-            </span>
-          </div>
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-            Mínim per superar l'exercici: {SCORING.exerciseMin}/50. Càlcul: ({result.correct} encerts − {result.wrong} errors ×{' '}
-            {fmt(result.penalty)}) = {fmt(net)} punts nets sobre {result.total}.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <Stat icon={CircleCheck} label="Encerts" value={result.correct} tone="text-emerald-600 dark:text-emerald-400" />
-          <Stat icon={CircleX} label="Errors" value={result.wrong} tone="text-rose-600 dark:text-rose-400" />
-          <Stat icon={CircleMinus} label="En blanc" value={result.blank} tone="text-slate-500 dark:text-slate-400" />
-          <Stat icon={Clock} label="Durada" value={formatDuration(result.durationSec)} tone="text-indigo-600 dark:text-indigo-400" />
-        </div>
+      {exercise === 'prova' && (
+        <p className="mb-4 flex flex-wrap items-baseline gap-x-3 text-lg text-slate-700 dark:text-slate-300">
+          <strong className={cn('text-3xl', examApte ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400')}>{examApte ? 'Apte' : 'Eliminat'}</strong>
+          <span className="tabular-nums">
+            <strong className="text-slate-900 dark:text-white">{fmt(examScore)}</strong> / 100
+          </span>
+          <span className="text-sm text-slate-500 dark:text-slate-400">Cal un mínim de {SCORING.exerciseMin} punts a cada exercici.</span>
+        </p>
+      )}
+      <div className={cn('grid gap-4', results.length > 1 && 'lg:grid-cols-2')}>
+        {results.map((r) => (
+          <ResultCard key={r.id} result={r} title={r.exercise === 'suposits' ? 'Exercici 2: supòsits' : 'Exercici 1: test'} />
+        ))}
       </div>
 
       {/* Revisió detallada */}
@@ -117,9 +100,9 @@ export function TestResults({ session }: { session: TestSession }) {
             onChange={setFilter}
             options={[
               { value: 'tots', label: `Totes (${items.length})` },
-              { value: 'errors', label: `Errors (${result.wrong})` },
-              { value: 'blanc', label: `En blanc (${result.blank})` },
-              { value: 'encerts', label: `Encerts (${result.correct})` },
+              { value: 'errors', label: `Errors (${countOf('errors')})` },
+              { value: 'blanc', label: `En blanc (${countOf('blanc')})` },
+              { value: 'encerts', label: `Encerts (${countOf('encerts')})` },
             ]}
           />
         }
@@ -145,6 +128,7 @@ export function TestResults({ session }: { session: TestSession }) {
                   {status === 'errors' && <StatusPill tone="rose" icon={CircleX} text="Incorrecta" />}
                   {status === 'blanc' && <StatusPill tone="slate" icon={CircleMinus} text="En blanc" />}
                 </div>
+                {q.caseId && <CaseStatement caseId={q.caseId} className="mb-3" />}
                 <p className="font-medium text-slate-900 dark:text-white">{q.question}</p>
                 <ul className="mt-3 space-y-1.5">
                   {q.options.map((opt, oi) => {
@@ -192,17 +176,58 @@ export function TestResults({ session }: { session: TestSession }) {
   );
 }
 
-function Stat({ icon: Icon, label, value, tone }: { icon: typeof Clock; label: string; value: string | number; tone: string }) {
+/** Nota d'un exercici sobre 50. */
+function ResultCard({ result, title }: { result: TestResultSummary; title: string }) {
+  const net = result.correct - result.wrong * result.penalty;
+  // La nota no baixa de 0, així que els errors no poden restar més del que s'havia guanyat
+  const lost = round((result.correct / result.total) * SCORING.exerciseMax - result.score50, 2);
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <Icon className={cn('h-5 w-5', tone)} aria-hidden />
-      <div className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{value}</div>
-      <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
+    <div
+      className={cn(
+        'rounded-2xl border p-6',
+        result.apte
+          ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-500/5'
+          : 'border-rose-200 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-500/5',
+      )}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="text-sm font-medium text-slate-600 dark:text-slate-400">{title}</div>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-5xl font-bold tabular-nums text-slate-900 dark:text-white">{fmt(result.score50)}</span>
+            <span className="text-xl text-slate-500 dark:text-slate-400">/ 50</span>
+          </div>
+        </div>
+        <span className={cn('inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-base font-bold text-white', result.apte ? 'bg-emerald-700' : 'bg-rose-600')}>
+          {result.apte ? <CircleCheck className="h-5 w-5" aria-hidden /> : <CircleX className="h-5 w-5" aria-hidden />}
+          {result.apte ? 'Apte' : 'Eliminat'}
+        </span>
+      </div>
+      <dl className="mt-5 grid grid-cols-3 gap-3">
+        <Stat icon={CircleCheck} label="Encerts" value={result.correct} tone="text-emerald-600 dark:text-emerald-400" />
+        <Stat icon={CircleX} label="Errors" value={result.wrong} tone="text-rose-600 dark:text-rose-400" />
+        <Stat icon={CircleMinus} label="En blanc" value={result.blank} tone="text-slate-500 dark:text-slate-400" />
+      </dl>
+      <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+        {result.correct} encerts − {result.wrong} errors × {fmt(result.penalty)} = {fmt(net)} punts nets sobre {result.total}.
+        {lost > 0 && ` Els errors t'han restat ${fmt(lost)} punts sobre 50.`}
+      </p>
     </div>
   );
 }
 
-function StatusPill({ tone, icon: Icon, text }: { tone: 'emerald' | 'rose' | 'slate'; icon: typeof Clock; text: string }) {
+function Stat({ icon: Icon, label, value, tone }: { icon: typeof CircleX; label: string; value: string | number; tone: string }) {
+  return (
+    <div>
+      <dt className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400">
+        <Icon className={cn('h-4 w-4', tone)} aria-hidden /> {label}
+      </dt>
+      <dd className="mt-0.5 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{value}</dd>
+    </div>
+  );
+}
+
+function StatusPill({ tone, icon: Icon, text }: { tone: 'emerald' | 'rose' | 'slate'; icon: typeof CircleX; text: string }) {
   const tones = {
     emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
     rose: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',

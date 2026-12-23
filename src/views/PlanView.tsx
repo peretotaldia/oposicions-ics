@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { Award, BadgeCheck, CalendarCheck, Check, ChevronDown, Clock, GraduationCap, Languages, Play } from 'lucide-react';
+import { ArrowRight, Award, BadgeCheck, CalendarCheck, Check, ChevronDown, Clock, GraduationCap, Languages } from 'lucide-react';
 import type { CourseStatus, StudyMonth, StudyTask, StudyWeek } from '../types';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card } from '../components/ui/Card';
-import { Badge, type BadgeTone } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Select } from '../components/ui/Select';
 import { TopicTag } from '../components/ui/TopicTag';
+import { Badge, type BadgeTone } from '../components/ui/Badge';
 import { HoursBar } from '../components/HoursBar';
+import { TaskActions } from '../components/TaskActions';
 import { useCourseHours, usePlanProgress } from '../store/selectors';
 import { useStudyStore } from '../store/useStudyStore';
-import { useStartTest } from '../hooks/useStartTest';
+import { navigate } from '../hooks/useHashRoute';
 import { STUDY_PLAN } from '../lib/data';
-import { presetForTask } from '../lib/planPresets';
-import { COURSE_STATUS_LABEL, SCORING, trainingPoints } from '../lib/scoring';
+import { ACTIC_POINTS, COURSE_STATUS_LABEL, SCORING, trainingPoints } from '../lib/scoring';
 import { cn, fmt, formatDate, pct } from '../lib/utils';
 
 const STATUS_TONE: Record<CourseStatus, BadgeTone> = {
@@ -23,6 +23,13 @@ const STATUS_TONE: Record<CourseStatus, BadgeTone> = {
   acabat: 'sky',
   diploma_rebut: 'emerald',
 };
+
+/** El mateix pas «Baixar el certificat» de l'apartat de l'ACTIC. */
+const ACTIC_CERTIFICATES = [
+  { key: 'mitja:certificat', level: 'mitja', label: 'Mitjà' },
+  { key: 'avancat:certificat', level: 'avancat', label: 'Avançat' },
+] as const;
+
 const STATUSES: CourseStatus[] = ['pendent', 'en_curs', 'acabat', 'diploma_rebut'];
 
 export function PlanView() {
@@ -209,7 +216,6 @@ function WeekSection({ week, open, onToggle }: { week: StudyWeek; open: boolean;
 
 function TaskRow({ task, doneAt }: { task: StudyTask; doneAt?: string }) {
   const toggleTask = useStudyStore((s) => s.toggleTask);
-  const { openConfigured } = useStartTest();
   const done = !!doneAt;
   return (
     <li
@@ -218,7 +224,7 @@ function TaskRow({ task, doneAt }: { task: StudyTask; doneAt?: string }) {
         done ? 'bg-emerald-50/50 dark:bg-emerald-500/5' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40',
       )}
     >
-      <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+      <label className="flex min-w-0 flex-1 basis-full cursor-pointer items-start gap-3 sm:basis-0">
         <input
           type="checkbox"
           checked={done}
@@ -242,21 +248,19 @@ function TaskRow({ task, doneAt }: { task: StudyTask; doneAt?: string }) {
           </span>
         </span>
       </label>
-      <Button variant="ghost" size="sm" icon={Play} className="ml-8 sm:ml-0" onClick={() => openConfigured(presetForTask(task))}>
-        Practicar
-      </Button>
+      <TaskActions task={task} label={task.kind === 'prova' ? 'Començar' : 'Practicar'} className="-mt-1 ml-5 sm:mt-0 sm:ml-0" />
     </li>
   );
 }
 
 function CoursesSection() {
   const courseStatus = useStudyStore((s) => s.courseStatus);
-  const acticStatus = useStudyStore((s) => s.acticStatus);
+  const acticSteps = useStudyStore((s) => s.actic.steps);
   const setCourseStatus = useStudyStore((s) => s.setCourseStatus);
-  const setActicStatus = useStudyStore((s) => s.setActicStatus);
+  const toggleActicStep = useStudyStore((s) => s.toggleActicStep);
   const syncWithPlan = useStudyStore((s) => s.simulator.syncWithPlan);
   const hours = useCourseHours();
-  const { actic, catalan } = STUDY_PLAN.meritsPlan;
+  const { catalan } = STUDY_PLAN.meritsPlan;
 
   return (
     <Card
@@ -326,21 +330,20 @@ function CoursesSection() {
           <div className="mb-3 flex items-center gap-2">
             <CalendarCheck className="h-5 w-5 text-violet-500" aria-hidden />
             <div>
-              <div className="text-sm font-semibold text-slate-900 dark:text-white">ACTIC (+{SCORING.actic} pt)</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
-                Nivell {actic.targetLevel === 'avancat' ? 'avançat' : actic.targetLevel} · objectiu mes {actic.targetMonth}
-              </div>
+              <div className="text-sm font-semibold text-slate-900 dark:text-white">ACTIC (fins a +{SCORING.actic} pt)</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Marca el certificat quan el tinguis. Només compta el nivell més alt.</div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Badge tone={STATUS_TONE[acticStatus]}>{COURSE_STATUS_LABEL[acticStatus]}</Badge>
-            <Select className="flex-1" value={acticStatus} onChange={(e) => setActicStatus(e.target.value as CourseStatus)} aria-label="Estat de l'ACTIC">
-              {STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {COURSE_STATUS_LABEL[s]}
-                </option>
-              ))}
-            </Select>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {ACTIC_CERTIFICATES.map((c) => (
+              <label key={c.key} className="flex cursor-pointer items-center gap-2 text-sm text-slate-800 dark:text-slate-200">
+                <input type="checkbox" checked={!!acticSteps[c.key]} onChange={() => toggleActicStep(c.key)} className="h-4 w-4 cursor-pointer accent-emerald-600" />
+                {c.label} (+{fmt(ACTIC_POINTS[c.level])})
+              </label>
+            ))}
+            <Button variant="ghost" size="sm" iconRight={ArrowRight} onClick={() => navigate('actic')}>
+              Preparar-lo
+            </Button>
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">

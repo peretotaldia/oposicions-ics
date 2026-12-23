@@ -9,6 +9,7 @@ import { ProgressBar } from '../../components/ui/ProgressBar';
 import { TopicTag } from '../../components/ui/TopicTag';
 import { cn, fmt, formatDuration } from '../../lib/utils';
 import { computeTestScore } from '../../lib/scoring';
+import { CaseStatement } from './CaseStatement';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -120,6 +121,7 @@ export function TestRunner({ session }: { session: TestSession }) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={isExam ? 'violet' : 'indigo'}>{isExam ? 'Mode examen' : 'Mode pràctica'}</Badge>
+          {session.config.exercise === 'prova' && <Badge tone="indigo">{q.caseId ? 'Exercici 2: supòsits' : 'Exercici 1: test'}</Badge>}
           {session.config.source === 'errors' && <Badge tone="rose">Preguntes fallades</Badge>}
           <Badge tone="slate">Penalització {session.config.penalty === 0 ? '0' : `−${fmt(session.config.penalty)}`}</Badge>
         </div>
@@ -182,6 +184,8 @@ export function TestRunner({ session }: { session: TestSession }) {
               </button>
             )}
           </div>
+
+          {q.caseId && <CaseStatement key={q.caseId} caseId={q.caseId} open className="mb-5" />}
 
           <h2 className="text-lg font-semibold leading-relaxed text-slate-900 sm:text-xl dark:text-white">{q.question}</h2>
 
@@ -317,6 +321,7 @@ export function TestRunner({ session }: { session: TestSession }) {
                   )}
                 >
                   {idx + 1}
+                  {session.config.exercise === 'prova' && qq.caseId && <span className="absolute inset-x-1.5 bottom-1 h-0.5 rounded bg-current opacity-50" />}
                   {session.flagged[idx] && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber-500" />}
                 </button>
               );
@@ -325,8 +330,9 @@ export function TestRunner({ session }: { session: TestSession }) {
           {isExam && (
             <>
               <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-                Nota provisional si lliures ara:{' '}
-                <strong className="text-slate-700 dark:text-slate-300">no es mostra fins a la correcció.</strong>
+                {session.config.exercise === 'prova'
+                  ? 'Les subratllades són dels supòsits. Reparteix-te el temps com vulguis entre els dos exercicis.'
+                  : 'La nota surt en lliurar.'}
               </p>
               <Button className="mt-4 w-full" icon={Send} onClick={handleFinish}>
                 Lliurar l'examen

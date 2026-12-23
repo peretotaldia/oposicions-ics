@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarClock, ClipboardCheck, ExternalLink, ListTodo, Scale, TriangleAlert } from 'lucide-react';
+import { CalendarClock, ClipboardCheck, ExternalLink, ListTodo, Scale } from 'lucide-react';
 import type { ActicExamLevel } from '../../types/actic';
 import { LEVELS } from '../../lib/actic';
 import { useStudyStore } from '../../store/useStudyStore';
@@ -32,24 +32,11 @@ const Row = ({ k, v }: { k: string; v: ReactNode }) => (
   </div>
 );
 
-export function MeritNotice() {
-  return (
-    <div className="flex gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
-      <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-      <p>
-        <strong>Aquest certificat no et sumarà punts a la convocatòria 100-2025.</strong> La base 11.5.2 només valora els mèrits obtinguts fins al 26/06/2025. Et
-        pot servir per a convocatòries posteriors: amb el barem actual, el mitjà val 0,8 punts i l'avançat, 1. Només compta el nivell més alt.
-      </p>
-    </div>
-  );
-}
-
 export function ActicGuide({ level }: { level: ActicExamLevel }) {
   const steps = useStudyStore((s) => s.actic.steps);
   const toggle = useStudyStore((s) => s.toggleActicStep);
   return (
     <div className="space-y-6">
-      <MeritNotice />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title={`Tràmits del nivell ${LEVELS[level].label.toLowerCase()}`} icon={ListTodo} subtitle="Marca'ls a mesura que els facis.">
           <ul className="space-y-1">

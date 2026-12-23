@@ -8,11 +8,11 @@ import { TopicPicker } from '../../components/ui/TopicPicker';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Select } from '../../components/ui/Select';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { useAllQuestions } from '../../store/selectors';
+import { useQuestionPool } from '../../store/selectors';
 import { useStudyStore } from '../../store/useStudyStore';
 import { useTestStore } from '../../store/useTestStore';
 import { useStartTest } from '../../hooks/useStartTest';
-import { COUNT_OPTIONS, filterQuestions } from '../../lib/testBuilder';
+import { COUNT_OPTIONS, FULL_EXAM, filterQuestions } from '../../lib/testBuilder';
 import { PENALTY_OPTIONS } from '../../lib/scoring';
 import { TOPIC_MAP } from '../../lib/data';
 import { cn, fmt, formatDate, formatDuration } from '../../lib/utils';
@@ -26,10 +26,10 @@ const BLOCK_OPTIONS: { value: BlockFilter; label: string }[] = [
 const MINUTES_OPTIONS = [0.5, 0.75, 1, 1.2, 1.5, 2];
 
 export function TestConfigPanel() {
-  const all = useAllQuestions();
+  const all = useQuestionPool();
   const stats = useStudyStore((s) => s.questionStats);
   const history = useStudyStore((s) => s.testHistory);
-  const { startWithConfig } = useStartTest();
+  const { startWithConfig, startFullExam } = useStartTest();
 
   const [config, setConfig] = useState<TestConfig>(() => {
     const base = useStudyStore.getState().lastTestConfig;
@@ -64,10 +64,6 @@ export function TestConfigPanel() {
     [all, config.block, config.topicIds, stats],
   );
 
-  /** Simulacre de l'exercici 1: tot el temari, mode examen i sense penalització. El tribunal pot fixar que els errors restin. */
-  const startMock = () =>
-    startWithConfig({ block: 'tots', topicIds: [], source: 'tots', count: 100, mode: 'examen', penalty: 0, minutesPerQuestion: 1 });
-
   const effectiveCount = Math.min(available.length, config.count);
   const totalMinutes = effectiveCount * config.minutesPerQuestion;
 
@@ -77,11 +73,14 @@ export function TestConfigPanel() {
         title="Tests interactius"
         description="Configura un test per bloc i tema. En mode pràctica veus la correcció a l'instant; en mode examen tens un cronòmetre i la correcció al final. Les opcions es barregen a cada test."
         actions={
-          <Button variant="secondary" icon={GraduationCap} onClick={startMock} disabled={all.length === 0}>
-            Simulacre d'examen (100 preguntes)
+          <Button icon={GraduationCap} onClick={startFullExam}>
+            Prova completa
           </Button>
         }
       />
+      <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">
+        La prova completa són {FULL_EXAM.questions} preguntes de test i {FULL_EXAM.cases} supòsits en 2 hores, amb una nota per a cada exercici.
+      </p>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <Card title="Configuració" icon={Target}>
@@ -116,7 +115,7 @@ export function TestConfigPanel() {
                   options={COUNT_OPTIONS.map((n) => ({ value: n, label: String(n) }))}
                 />
               </Field>
-              <Field label="Penalització per error" hint="Ho fixa cada tribunal. En les tres categories tècniques C1 amb criteris publicats, cada error del test resta ¼.">
+              <Field label="Penalització per error" hint="Amb ¼, surt a compte respondre si pots descartar almenys una opció.">
                 <Segmented<Penalty>
                   ariaLabel="Penalització"
                   size="sm"
@@ -206,7 +205,7 @@ export function TestConfigPanel() {
                 <li key={h.id} className="flex items-center justify-between gap-3 px-5 py-3">
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {h.mode === 'examen' ? 'Examen' : 'Pràctica'} · {h.total} preg.
+                      {h.exercise === 'suposits' ? 'Supòsits' : h.mode === 'examen' ? 'Examen' : 'Pràctica'} · {h.total} preg.
                       {h.source === 'errors' && <span className="text-rose-600 dark:text-rose-400"> · errors</span>}
                       {h.source === 'noves' && <span className="text-sky-600 dark:text-sky-400"> · noves</span>}
                     </div>

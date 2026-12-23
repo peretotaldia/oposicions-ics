@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type {
   CaseAttempt,
+  CaseResult,
   CourseStatus,
   Flashcard,
   FlashcardStat,
@@ -15,7 +16,7 @@ import type {
 } from '../types';
 import type { ActicData, ActicExamLevel, ActicExamResult } from '../types/actic';
 import { STUDY_PLAN } from '../lib/data';
-import { isActicLevel } from '../lib/scoring';
+import { CRITERIA_VERSION, DEFAULT_PENALTY, DONE_STATUSES, isActicLevel } from '../lib/scoring';
 
 export const STORAGE_KEY = 'ics-c1-158-store';
 export const STORE_VERSION = 1;
@@ -29,12 +30,11 @@ export interface StudyData {
   /** taskId -> data ISO en què es va completar */
   completedTasks: Record<string, string>;
   courseStatus: Record<string, CourseStatus>;
-  acticStatus: CourseStatus;
   simulator: SimulatorState;
   customQuestions: Question[];
   customFlashcards: Flashcard[];
   testHistory: TestResultSummary[];
-  /** Respostes i autoavaluació dels supòsits pràctics. */
+  /** Darrer resultat de cada supòsit pràctic. */
   caseAttempts: Record<string, CaseAttempt>;
   /** Apartat ACTIC: progrés separat del de les oposicions. */
   actic: ActicData;
@@ -53,14 +53,10 @@ interface StudyActions {
   toggleTask: (taskId: string) => void;
   setTasksDone: (taskIds: string[], done: boolean) => void;
   setCourseStatus: (courseId: string, status: CourseStatus) => void;
-  setActicStatus: (status: CourseStatus) => void;
   updateSimulator: (patch: Partial<SimulatorState>) => void;
   addTestResult: (result: TestResultSummary) => void;
   clearHistory: () => void;
-  setCaseAnswer: (caseId: string, taskId: string, text: string) => void;
-  toggleCaseCheck: (caseId: string, taskId: string, index: number, keyCount: number) => void;
-  revealCase: (caseId: string) => void;
-  resetCase: (caseId: string) => void;
+  setCaseResults: (results: Record<string, CaseResult>) => void;
   setActicLevel: (level: ActicExamLevel) => void;
   recordActic: (results: { id: string; fraction: number }[]) => void;
   addActicResult: (result: ActicExamResult) => void;
@@ -94,7 +90,6 @@ export function createInitialData(): StudyData {
     flashcardStats: {},
     completedTasks: {},
     courseStatus: Object.fromEntries(plan.courses.map((c) => [c.id, c.status])),
-    acticStatus: plan.actic.status,
     simulator: {
       ex1: 35,
       ex2: 35,
@@ -120,10 +115,10 @@ export function createInitialData(): StudyData {
       topicIds: [],
       count: 20,
       mode: 'practica',
-      // Les bases no fixen si els errors resten: ho decideix cada tribunal
-      penalty: 0,
+      penalty: DEFAULT_PENALTY,
       source: 'tots',
       minutesPerQuestion: 1,
+      criteria: CRITERIA_VERSION,
     },
   };
 }
@@ -137,7 +132,7 @@ export function sanitizeData(partial: Partial<StudyData> | undefined | null): St
     ...partial,
     courseStatus: { ...base.courseStatus, ...(partial.courseStatus ?? {}) },
     simulator: migrateSimulator({ ...base.simulator, ...(partial.simulator ?? {}) }, partial.simulator),
-    lastTestConfig: { ...base.lastTestConfig, ...(partial.lastTestConfig ?? {}) },
+    lastTestConfig: migrateConfig(base.lastTestConfig, partial.lastTestConfig),
     questionStats: partial.questionStats ?? {},
     flashcardStats: partial.flashcardStats ?? {},
     completedTasks: partial.completedTasks ?? {},
@@ -149,9 +144,24 @@ export function sanitizeData(partial: Partial<StudyData> | undefined | null): St
       level: partial.actic?.level === 'avancat' ? 'avancat' : 'mitja',
       stats: partial.actic?.stats ?? {},
       history: Array.isArray(partial.actic?.history) ? partial.actic.history : [],
-      steps: partial.actic?.steps ?? {},
+      steps: migrateActicSteps(partial),
     },
   };
+}
+
+/** L'ACTIC es marcava al pla amb un estat a part; ara val el certificat marcat a l'apartat de l'ACTIC. */
+function migrateActicSteps(partial: Partial<StudyData>): Record<string, string> {
+  const steps = partial.actic?.steps ?? {};
+  const old = (partial as { acticStatus?: CourseStatus }).acticStatus;
+  if (!old || !DONE_STATUSES.includes(old) || steps['avancat:certificat']) return steps;
+  return { ...steps, 'avancat:certificat': new Date().toISOString() };
+}
+
+/** Fins al 23/12/2026 l'app deia per error que els errors no restaven i desava 0 com a valor per defecte. */
+function migrateConfig(base: TestConfig, saved: Partial<TestConfig> | undefined): TestConfig {
+  const config = { ...base, ...saved };
+  if (saved && !saved.criteria) return { ...config, penalty: saved.penalty || DEFAULT_PENALTY, criteria: CRITERIA_VERSION };
+  return config;
 }
 
 /** Còpies antigues tenien l'ACTIC com a booleà (+1): es tradueix a nivell avançat. */
@@ -165,15 +175,12 @@ function migrateSimulator(sim: SimulatorState, raw: Partial<SimulatorState> | un
   };
 }
 
-const emptyCaseAttempt = (): CaseAttempt => ({ answers: {}, checks: {}, revealed: false, startedAt: null, updatedAt: null });
-
 export function pickData(state: StudyStore): StudyData {
   return {
     questionStats: state.questionStats,
     flashcardStats: state.flashcardStats,
     completedTasks: state.completedTasks,
     courseStatus: state.courseStatus,
-    acticStatus: state.acticStatus,
     simulator: state.simulator,
     customQuestions: state.customQuestions,
     customFlashcards: state.customFlashcards,
@@ -285,49 +292,18 @@ export const useStudyStore = create<StudyStore>()(
 
       setCourseStatus: (courseId, status) => set((s) => ({ courseStatus: { ...s.courseStatus, [courseId]: status } })),
 
-      setActicStatus: (status) => set({ acticStatus: status }),
-
       updateSimulator: (patch) => set((s) => ({ simulator: { ...s.simulator, ...patch } })),
 
       addTestResult: (result) => set((s) => ({ testHistory: [result, ...s.testHistory].slice(0, MAX_HISTORY) })),
 
       clearHistory: () => set({ testHistory: [] }),
 
-      setCaseAnswer: (caseId, taskId, text) =>
-        set((s) => {
-          const prev = s.caseAttempts[caseId] ?? emptyCaseAttempt();
-          const now = new Date().toISOString();
-          return {
-            caseAttempts: {
-              ...s.caseAttempts,
-              [caseId]: { ...prev, answers: { ...prev.answers, [taskId]: text }, startedAt: prev.startedAt ?? now, updatedAt: now },
-            },
-          };
-        }),
-
-      toggleCaseCheck: (caseId, taskId, index, keyCount) =>
-        set((s) => {
-          const prev = s.caseAttempts[caseId] ?? emptyCaseAttempt();
-          const checks = Array.from({ length: keyCount }, (_, i) => prev.checks[taskId]?.[i] ?? false);
-          checks[index] = !checks[index];
-          return {
-            caseAttempts: {
-              ...s.caseAttempts,
-              [caseId]: { ...prev, checks: { ...prev.checks, [taskId]: checks }, updatedAt: new Date().toISOString() },
-            },
-          };
-        }),
-
-      revealCase: (caseId) =>
-        set((s) => {
-          const prev = s.caseAttempts[caseId] ?? emptyCaseAttempt();
-          return { caseAttempts: { ...s.caseAttempts, [caseId]: { ...prev, revealed: true, updatedAt: new Date().toISOString() } } };
-        }),
-
-      resetCase: (caseId) =>
+      setCaseResults: (results) =>
         set((s) => {
           const next = { ...s.caseAttempts };
-          delete next[caseId];
+          for (const [id, result] of Object.entries(results)) {
+            next[id] = { ...next[id], answers: next[id]?.answers ?? {}, result, updatedAt: result.date };
+          }
           return { caseAttempts: next };
         }),
 

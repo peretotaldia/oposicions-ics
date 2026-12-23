@@ -7,6 +7,8 @@ import { Button } from '../components/ui/Button';
 import { Segmented } from '../components/ui/Segmented';
 import { Toggle } from '../components/ui/Toggle';
 import { useAllFlashcards, useAllQuestions } from '../store/selectors';
+import { useActicSession } from '../store/useActicSession';
+import { useTestStore } from '../store/useTestStore';
 import { AUTO_MASTER_STREAK, pickData, useStudyStore } from '../store/useStudyStore';
 import { toast } from '../store/useToastStore';
 import { buildBackup, isBackupFile, parseBackup } from '../lib/backup';
@@ -132,7 +134,7 @@ export function DataView() {
       <div className="grid gap-6 lg:grid-cols-2">
         <SyncCard />
 
-        <Card title="Còpia de seguretat completa" icon={HardDriveDownload} subtitle="Progrés, errors, notes, flashcards, pla, cursos, simulador i contingut importat">
+        <Card title="Còpia de seguretat completa" icon={HardDriveDownload} subtitle="Progrés, errors, notes, flashcards, supòsits, pla, simulador, ACTIC i contingut importat">
           <div className="flex flex-wrap gap-3">
             <Button icon={Download} onClick={exportBackup}>
               Exportar còpia (JSON)
@@ -264,10 +266,12 @@ export function DataView() {
                   icon={Trash2}
                   onClick={() => {
                     if (
-                      window.confirm('Això esborrarà TOT el progrés (errors, notes, pla, cursos, flashcards i contingut importat). Recomanem exportar abans una còpia. Continuar?') &&
+                      window.confirm('Això esborrarà TOT el progrés (errors, notes, pla, supòsits, flashcards, ACTIC i contingut importat). Recomanem exportar abans una còpia. Continuar?') &&
                       window.confirm('Segur? Aquesta acció no es pot desfer.')
                     ) {
                       resetAll();
+                      useTestStore.getState().discard();
+                      useActicSession.getState().discard();
                       toast('S\'han restablert totes les dades.', 'info');
                     }
                   }}

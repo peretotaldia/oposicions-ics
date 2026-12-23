@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   ArrowRight,
   Award,
+  BriefcaseMedical,
   CalendarCheck,
   ChartBar,
   CircleCheck,
@@ -21,18 +22,21 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { TopicTag } from '../components/ui/TopicTag';
 import { HoursBar } from '../components/HoursBar';
 import { ScoreChart } from '../components/ScoreChart';
-import { useAllFlashcards, useCourseHours, useFailedQuestions, usePlanProgress, useScore, useTopicPerformance } from '../store/selectors';
+import { TaskActions } from '../components/TaskActions';
+import { useAllFlashcards, useCasesAverage, useCourseHours, useFailedQuestions, usePlanProgress, useRecentTestAverage, useScore, useTopicPerformance } from '../store/selectors';
 import { useStudyStore } from '../store/useStudyStore';
 import { useStartTest } from '../hooks/useStartTest';
 import { navigate } from '../hooks/useHashRoute';
-import { STUDY_PLAN, TOPIC_MAP } from '../lib/data';
-import { presetForTask } from '../lib/planPresets';
+import { CASES, STUDY_PLAN, TOPIC_MAP } from '../lib/data';
 import { SCORING, trainingPoints } from '../lib/scoring';
-import { cn, fmt, formatDate, round } from '../lib/utils';
+import { cn, fmt, formatDate } from '../lib/utils';
 
 export function DashboardView() {
   const plan = usePlanProgress();
+  const cases = useCasesAverage();
   const hours = useCourseHours();
+  const tests = useRecentTestAverage();
+  const testsPass = (tests.avg ?? 0) >= SCORING.exerciseMin;
   const score = useScore();
   const failed = useFailedQuestions();
   const flashcards = useAllFlashcards();
@@ -41,11 +45,10 @@ export function DashboardView() {
   const completed = useStudyStore((s) => s.completedTasks);
   const toggleTask = useStudyStore((s) => s.toggleTask);
   const performance = useTopicPerformance();
-  const { startWithConfig, openConfigured } = useStartTest();
+  const { startWithConfig, startTask } = useStartTest();
 
   const learnedCards = flashcards.filter((c) => fcStats[c.id]?.status === 'apresa').length;
   const recent = history.slice(0, 5);
-  const avgRecent = recent.length > 0 ? round(recent.reduce((a, h) => a + h.score50, 0) / recent.length, 1) : null;
 
   const next = plan.next;
   const nextWeek = next
@@ -86,14 +89,23 @@ export function DashboardView() {
           tone="emerald"
           title="Següent sessió del pla"
           text={next ? next.task.label : 'Has completat totes les sessions!'}
-          onClick={() => (next ? openConfigured(presetForTask(next.task)) : navigate('plan'))}
+          onClick={() => (next ? startTask(next.task) : navigate('plan'))}
         />
       </div>
 
       {/* Indicadors */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatTile icon={CalendarCheck} label="Progrés del pla" value={`${plan.pct}%`} detail={`${plan.done} de ${plan.total} sessions · ${plan.weeksCompleted}/24 setmanes`}>
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <StatTile className="sm:max-xl:col-span-2" icon={CalendarCheck} label="Progrés del pla" value={`${plan.pct}%`} detail={`${plan.done} de ${plan.total} sessions · ${plan.weeksCompleted}/24 setmanes`}>
           <ProgressBar value={plan.done} max={plan.total} size="sm" label="Progrés global del pla" />
+        </StatTile>
+        <StatTile
+          icon={BriefcaseMedical}
+          label="Supòsits pràctics"
+          value={cases.avg === null ? '–' : fmt(cases.avg)}
+          suffix="/ 50"
+          detail={`${cases.count} de ${CASES.length} supòsits fets`}
+        >
+          <ProgressBar value={cases.count} max={CASES.length} size="sm" label="Supòsits fets" />
         </StatTile>
         <StatTile
           icon={Award}
@@ -107,15 +119,21 @@ export function DashboardView() {
         <StatTile
           icon={Gauge}
           label="Puntuació estimada"
-          value={fmt(score.total)}
-          suffix="/ 150"
+          value={tests.avg === null ? '–' : fmt(tests.avg)}
+          suffix="/ 50"
           detail={
-            <span className={cn('inline-flex items-center gap-1 font-medium', score.apte ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400')}>
-              {score.apte ? <CircleCheck className="h-3.5 w-3.5" /> : <CircleX className="h-3.5 w-3.5" />}
-              {score.apte ? 'Apte' : 'Eliminat'} · Examen {fmt(score.exam)} + Mèrits {fmt(score.merits)}
-            </span>
+            tests.avg === null ? (
+              'Encara no has fet cap test'
+            ) : (
+              <span className={cn('inline-flex items-center gap-1 font-medium', testsPass ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400')}>
+                {testsPass ? <CircleCheck className="h-3.5 w-3.5 shrink-0" aria-hidden /> : <CircleX className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+                {tests.count === 1 ? 'Nota del teu últim test' : `Mitjana dels teus últims ${tests.count} tests`}
+              </span>
+            )
           }
-        />
+        >
+          <ProgressBar value={tests.avg ?? 0} max={SCORING.exerciseMax} size="sm" tone={testsPass ? 'emerald' : 'rose'} label="Mitjana dels últims tests sobre 50" />
+        </StatTile>
         <StatTile
           icon={Layers}
           label="Flashcards apreses"
@@ -161,11 +179,6 @@ export function DashboardView() {
               ]}
             />
           </div>
-          {avgRecent !== null && (
-            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-              Mitjana dels teus últims {recent.length} tests: <strong className="tabular-nums text-slate-900 dark:text-white">{fmt(avgRecent)}/50</strong>
-            </p>
-          )}
         </Card>
 
         {/* Següent sessió */}
@@ -207,9 +220,7 @@ export function DashboardView() {
                       </span>
                     </label>
                     {isNext && (
-                      <Button size="sm" icon={Play} className="mt-2 ml-8" onClick={() => openConfigured(presetForTask(t))}>
-                        Començar aquesta sessió
-                      </Button>
+                      <TaskActions task={t} label="Començar aquesta sessió" variant="primary" className="mt-2 ml-8" />
                     )}
                   </li>
                 );
@@ -267,7 +278,7 @@ export function DashboardView() {
                 <li key={h.id} className="flex items-center justify-between gap-3 px-5 py-3">
                   <div>
                     <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {h.mode === 'examen' ? 'Examen' : 'Pràctica'} · {h.correct}/{h.total} encerts
+                      {h.exercise === 'suposits' ? 'Supòsits' : h.mode === 'examen' ? 'Examen' : 'Pràctica'} · {h.correct}/{h.total} encerts
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400">{formatDate(h.date)}</div>
                   </div>
@@ -333,6 +344,7 @@ function StatTile({
   suffix,
   detail,
   children,
+  className,
 }: {
   icon: LucideIcon;
   label: string;
@@ -340,9 +352,10 @@ function StatTile({
   suffix?: string;
   detail?: ReactNode;
   children?: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className={cn('rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900', className)}>
       <div className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
         <Icon className="h-4 w-4" aria-hidden /> {label}
       </div>

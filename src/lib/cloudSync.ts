@@ -189,7 +189,10 @@ const pickQuestionStat = (x: QuestionStat, y: QuestionStat): QuestionStat => {
 const pickFlashcardStat = (x: FlashcardStat, y: FlashcardStat): FlashcardStat =>
   x.reviews !== y.reviews ? (x.reviews > y.reviews ? x : y) : newer(x.lastReviewed, y.lastReviewed) ? x : y;
 
-const pickCase = (x: CaseAttempt, y: CaseAttempt): CaseAttempt => (newer(y.updatedAt, x.updatedAt) ? y : x);
+const pickCase = (x: CaseAttempt, y: CaseAttempt): CaseAttempt => {
+  const [last, first] = newer(y.updatedAt, x.updatedAt) ? [y, x] : [x, y];
+  return { ...first, ...last, answers: { ...first.answers, ...last.answers } };
+};
 
 const pickActicStat = (x: ActicItemStat, y: ActicItemStat): ActicItemStat =>
   x.attempts !== y.attempts ? (x.attempts > y.attempts ? x : y) : newer(y.lastAnswered, x.lastAnswered) ? y : x;

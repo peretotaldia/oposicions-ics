@@ -1,4 +1,4 @@
-import type { ActicLevel, CaseAttempt, CourseStatus, Penalty, PracticalCase, SimulatorState } from '../types';
+import type { ActicLevel, CourseStatus, Penalty, SimulatorState } from '../types';
 import { clamp, round } from './utils';
 
 /** Barem del concurs-oposició (150 punts). */
@@ -28,6 +28,7 @@ export const SCORING = {
   planCeiling: 115,
   targetBand: [90, 100] as const,
 } as const;
+
 
 export const DONE_STATUSES: CourseStatus[] = ['acabat', 'diploma_rebut'];
 
@@ -85,12 +86,11 @@ export interface ScoreBreakdown {
 
 /**
  * Calcula la puntuació del simulador.
- * `effective` permet substituir hores i ACTIC pels valors sincronitzats amb el pla.
+ * `plan` són les hores i l'ACTIC marcats al pla, que substitueixen els manuals si el simulador hi està sincronitzat.
  */
-export function computeScore(sim: SimulatorState, effective?: { hours: number; acticLevel: ActicLevel }): ScoreBreakdown {
-  const hours = effective && sim.syncWithPlan ? effective.hours : sim.courseHours;
-  const acticLevel = effective && sim.syncWithPlan ? effective.acticLevel : sim.acticLevel;
-
+export function computeScore(sim: SimulatorState, plan?: { hours: number; acticLevel: ActicLevel }): ScoreBreakdown {
+  const hours = plan && sim.syncWithPlan ? plan.hours : sim.courseHours;
+  const acticLevel = plan && sim.syncWithPlan ? plan.acticLevel : sim.acticLevel;
   const ex1 = clamp(sim.ex1, 0, SCORING.exerciseMax);
   const ex2 = clamp(sim.ex2, 0, SCORING.exerciseMax);
   const experience = clamp(sim.experience, 0, SCORING.experienceMax);
@@ -122,22 +122,6 @@ export function computeScore(sim: SimulatorState, effective?: { hours: number; a
   };
 }
 
-/** Punts d'una tasca d'un supòsit segons els punts clau marcats. */
-export function caseTaskPoints(points: number, checks: boolean[] | undefined, keyCount: number): number {
-  if (!checks || keyCount === 0) return 0;
-  const hit = checks.slice(0, keyCount).filter(Boolean).length;
-  return round((hit / keyCount) * points, 2);
-}
-
-/** Nota autoavaluada d'un supòsit, escalada a 50. */
-export function caseScore50(c: PracticalCase, attempt: CaseAttempt | undefined): number {
-  if (!attempt) return 0;
-  const max = c.tasks.reduce((a, t) => a + t.points, 0);
-  if (max <= 0) return 0;
-  const got = c.tasks.reduce((a, t) => a + caseTaskPoints(t.points, attempt.checks[t.id], t.keyPoints.length), 0);
-  return round((got / max) * SCORING.exerciseMax, 2);
-}
-
 export interface TestScore {
   net: number;
   score50: number;
@@ -154,6 +138,13 @@ export function computeTestScore(correct: number, wrong: number, total: number, 
   const score100 = round(ratio * 100, 2);
   return { net: round(net, 2), score50, score100, apte: score50 >= SCORING.exerciseMin };
 }
+
+/**
+ * Les bases no fixen si els errors resten: ho decideix cada tribunal. Per defecte, ¼, com al test
+ * de les tres categories tècniques C1 de la convocatòria 100-2025 amb criteris publicats (146, 147 i 148).
+ */
+export const DEFAULT_PENALTY: Penalty = 0.25;
+export const CRITERIA_VERSION = 1;
 
 export const PENALTY_OPTIONS: { value: Penalty; label: string }[] = [
   { value: 0, label: 'Sense penalització' },

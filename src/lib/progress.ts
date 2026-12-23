@@ -1,4 +1,4 @@
-import type { CourseStatus, QuestionStat } from '../types';
+import type { ActicLevel, CourseStatus, QuestionStat } from '../types';
 import { ALL_TASKS, STUDY_PLAN, type FlatTask } from './data';
 import { isCourseDone, SCORING } from './scoring';
 import { pct } from './utils';
@@ -13,10 +13,9 @@ export interface CourseHours {
   planned: number;
   coursesDone: number;
   coursesTotal: number;
-  acticDone: boolean;
 }
 
-export function computeCourseHours(courseStatus: Record<string, CourseStatus>, acticStatus: CourseStatus): CourseHours {
+export function computeCourseHours(courseStatus: Record<string, CourseStatus>): CourseHours {
   let diploma = 0;
   let finished = 0;
   let inProgress = 0;
@@ -39,8 +38,13 @@ export function computeCourseHours(courseStatus: Record<string, CourseStatus>, a
     planned: diploma + finished + inProgress + pending,
     coursesDone,
     coursesTotal: STUDY_PLAN.meritsPlan.courses.length,
-    acticDone: isCourseDone(acticStatus),
   };
+}
+
+/** Nivell d'ACTIC que ja tens, segons els certificats marcats. Només compta el més alt. */
+export function acticLevelObtained(steps: Record<string, string>): ActicLevel {
+  if (steps['avancat:certificat']) return 'avancat';
+  return steps['mitja:certificat'] ? 'mitja' : 'cap';
 }
 
 export interface MonthProgress {
