@@ -24,7 +24,7 @@ npm run build      # type-check (tsc -b) + build de producció
 
 ```
 src/
-  data/            topics, studyPlan, questions (855), flashcards (184), cases (8 supòsits amb 80 preguntes) en JSON
+  data/            topics, studyPlan, questions (1059), flashcards (184), cases (8 supòsits amb 80 preguntes) en JSON
   types/           tipus del domini
   lib/             lògica pura: barem i puntuació, progrés, construcció de tests, validació d'imports, còpies
   store/           estat global (Zustand)
