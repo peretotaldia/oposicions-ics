@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { CaseAttempt, FlashcardStat, QuestionStat } from '../types';
+import type { ActicItemStat } from '../types/actic';
 import { pickData, sanitizeData, useStudyStore, type StudyData } from '../store/useStudyStore';
 import { buildBackup, parseBackup } from './backup';
 
@@ -190,6 +191,13 @@ const pickFlashcardStat = (x: FlashcardStat, y: FlashcardStat): FlashcardStat =>
 
 const pickCase = (x: CaseAttempt, y: CaseAttempt): CaseAttempt => (newer(y.updatedAt, x.updatedAt) ? y : x);
 
+const pickActicStat = (x: ActicItemStat, y: ActicItemStat): ActicItemStat =>
+  x.attempts !== y.attempts ? (x.attempts > y.attempts ? x : y) : newer(y.lastAnswered, x.lastAnswered) ? y : x;
+
+function byDateDesc(a: { date: string }, b: { date: string }): number {
+  return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+}
+
 function unionById<T extends { id: string }>(preferred: T[], other: T[]): T[] {
   const map = new Map(other.map((x) => [x.id, x]));
   for (const x of preferred) map.set(x.id, x);
@@ -207,8 +215,14 @@ export function mergeData(preferred: StudyData, other: StudyData): StudyData {
     customQuestions: unionById(preferred.customQuestions, other.customQuestions),
     customFlashcards: unionById(preferred.customFlashcards, other.customFlashcards),
     testHistory: unionById(preferred.testHistory, other.testHistory)
-      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+      .sort(byDateDesc)
       .slice(0, MAX_HISTORY),
+    actic: {
+      level: preferred.actic.level,
+      stats: mergeRecord(preferred.actic.stats, other.actic.stats, pickActicStat),
+      history: unionById(preferred.actic.history, other.actic.history).sort(byDateDesc).slice(0, MAX_HISTORY),
+      steps: { ...other.actic.steps, ...preferred.actic.steps },
+    },
   });
 }
 
@@ -218,6 +232,8 @@ function hasProgress(d: StudyData): boolean {
       Object.keys(d.flashcardStats).length +
       Object.keys(d.completedTasks).length +
       Object.keys(d.caseAttempts).length +
+      Object.keys(d.actic.stats).length +
+      Object.keys(d.actic.steps).length +
       d.testHistory.length +
       d.customQuestions.length +
       d.customFlashcards.length >
@@ -301,6 +317,8 @@ async function pullAndReconcile(c: SyncConfig) {
   }
   const local = localData();
   const remoteData = sanitizeData(remote.data);
+  // Una pestanya antiga (anterior a l'apartat ACTIC) no el puja: no s'ha de perdre el progrés local
+  if (!remote.data.actic) remoteData.actic = local.actic;
   if (!c.syncedAt) {
     // Primera sincronització d'aquest navegador: es combina tot
     if (hasProgress(local)) {

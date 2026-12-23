@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export const ROUTES = ['dashboard', 'test', 'cases', 'errors', 'flashcards', 'plan', 'simulator', 'data'] as const;
+export const ROUTES = ['dashboard', 'test', 'cases', 'errors', 'flashcards', 'plan', 'simulator', 'data', 'actic'] as const;
 export type Route = (typeof ROUTES)[number];
 
 function parseHash(): Route {

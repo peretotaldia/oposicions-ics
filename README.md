@@ -39,10 +39,16 @@ docs/              documents font per generar preguntes (vegeu AGENT_QUIZ_RULES.
 
 ## Regles de l'examen que aplica l'app (DOGC, convocatòria 100-2025)
 
-- **Exercici 1 (test)**: 4 opcions, una de correcta, 50 punts (mínim 25). Les preguntes en blanc o amb més d'una resposta no compten i **les errades no resten** (base 11.3): per això la penalització per defecte és 0 i hi ha un botó de *Simulacre d'examen* de 100 preguntes.
-- **Exercici 2 (supòsits pràctics)**: temari específic, 50 punts (mínim 25). La vista *Supòsits pràctics* permet respondre per escrit amb cronòmetre, veure la solució model i autoavaluar-se amb punts clau.
+- **Exercici 1 (test)**: 4 opcions, una de correcta, 50 punts (mínim 25). Les preguntes en blanc o amb més d'una resposta no compten (base 11.3). Les bases no diuen si els errors resten: ho fixa cada tribunal. En les tres categories tècniques C1 amb criteris publicats (22/12/2026), cada error del test resta ¼; per a la C1-158 encara no hi ha criteris. La penalització es tria en configurar el test (per defecte, 0).
+- **Exercici 2 (supòsits pràctics)**: temari específic, 50 punts (mínim 25). En les categories amb criteris publicats, els supòsits es responen amb preguntes tipus test. La vista *Supòsits pràctics* encara és de resposta escrita, amb cronòmetre, solució model i punts clau.
 - **Mèrits (base 11.5)**: experiència per mesos (ICS/SNS 0,358 pts/mes; SISCAT i altres 0,179 pts/mes, màx. 15; total màx. 30), formació 0,044 pts/h (màx. 300 h, 13 pts), català per sobre del requisit 1 pt, ACTIC (bàsic 0,5 · mitjà 0,8 · avançat 1) i superació sense plaça 5 pts.
 - Les opcions de cada pregunta es barregen a cada test, excepte les que depenen de la posició (`totes les anteriors`, `A i B`…).
+
+## Preparar l'ACTIC
+
+Apartat independent (`#/actic`) per als nivells mitjà i avançat, amb els continguts vigents des del 15/9/2026: 364 activitats pròpies dels vuit tipus de la prova, simulacre de 60 activitats en 100 minuts, temari i tràmits. Les dades són a `src/data/actic.json`, el codi a `src/views/actic/` i `src/lib/actic.ts`. El progrés es guarda i se sincronitza amb la resta, però no es barreja amb les estadístiques de les oposicions.
+
+Indicadors basats en els «Continguts competencials i formatius del model ACTIC 2026» de la Generalitat de Catalunya (Ordre EMT/47/2026), consultats el 23/12/2026.
 
 ## Afegir preguntes
 

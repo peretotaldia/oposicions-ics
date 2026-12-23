@@ -156,7 +156,7 @@ export function computeTestScore(correct: number, wrong: number, total: number, 
 }
 
 export const PENALTY_OPTIONS: { value: Penalty; label: string }[] = [
-  { value: 0, label: 'Sense penalització (com a l\'examen oficial)' },
+  { value: 0, label: 'Sense penalització' },
   { value: 0.25, label: '−0,25 per error' },
   { value: 0.33, label: '−0,33 per error' },
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
+  Award,
   BriefcaseMedical,
   Calculator,
   CalendarCheck,
@@ -44,6 +45,9 @@ const NAV: NavItem[] = [
   { route: 'simulator', label: 'Simulador', icon: Calculator },
   { route: 'data', label: 'Dades i còpies', icon: Database },
 ];
+
+/** Apartat independent de les oposicions. */
+const NAV_ACTIC: NavItem[] = [{ route: 'actic', label: "Preparar l'ACTIC", icon: Award }];
 
 const THEMES: { value: ThemeMode; label: string; icon: LucideIcon }[] = [
   { value: 'light', label: 'Clar', icon: Sun },
@@ -117,44 +121,49 @@ function SyncBadge({ onNavigate }: { onNavigate?: () => void }) {
 function NavLinks({ current, onNavigate }: { current: Route; onNavigate?: () => void }) {
   const failedCount = useFailedQuestions().length;
   const testRunning = useTestStore((s) => !!s.session && !s.session.finishedAt);
+  const renderLink = ({ route, label, icon: Icon }: NavItem) => {
+    const active = current === route;
+    const badge = route === 'errors' && failedCount > 0 ? failedCount : null;
+    return (
+      <a
+        key={route}
+        href={`#/${route}`}
+        onClick={(e) => {
+          e.preventDefault();
+          navigate(route);
+          onNavigate?.();
+        }}
+        aria-current={active ? 'page' : undefined}
+        className={cn(
+          'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+          active
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white',
+        )}
+      >
+        <Icon className="h-5 w-5 shrink-0" aria-hidden />
+        <span className="flex-1">{label}</span>
+        {badge !== null && (
+          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+            {badge}
+          </span>
+        )}
+        {route === 'test' && testRunning && (
+          <span className="relative flex h-2 w-2" title="Test en curs">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
+          </span>
+        )}
+      </a>
+    );
+  };
   return (
     <nav className="flex flex-col gap-1" aria-label="Navegació principal">
-      {NAV.map(({ route, label, icon: Icon }) => {
-        const active = current === route;
-        const badge = route === 'errors' && failedCount > 0 ? failedCount : null;
-        return (
-          <a
-            key={route}
-            href={`#/${route}`}
-            onClick={(e) => {
-              e.preventDefault();
-              navigate(route);
-              onNavigate?.();
-            }}
-            aria-current={active ? 'page' : undefined}
-            className={cn(
-              'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-              active
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white',
-            )}
-          >
-            <Icon className="h-5 w-5 shrink-0" aria-hidden />
-            <span className="flex-1">{label}</span>
-            {badge !== null && (
-              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
-                {badge}
-              </span>
-            )}
-            {route === 'test' && testRunning && (
-              <span className="relative flex h-2 w-2" title="Test en curs">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
-              </span>
-            )}
-          </a>
-        );
-      })}
+      {NAV.map(renderLink)}
+      <p className="mt-4 border-t border-slate-200 px-3 pt-4 pb-1 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        Certificat digital
+      </p>
+      {NAV_ACTIC.map(renderLink)}
     </nav>
   );
 }

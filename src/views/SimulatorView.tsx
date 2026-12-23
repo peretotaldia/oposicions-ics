@@ -227,7 +227,7 @@ export function SimulatorView() {
               <Row k="Català C1 · ACTIC" v={`${fmt(score.catalan)} + ${fmt(score.actic)} / 2`} />
               <Row k="Superació sense plaça" v={`${fmt(score.others)} / ${SCORING.othersMax}`} />
               <Row k="Experiència per mes" v="ICS 0,358 · altres 0,179 (màx. 15)" />
-              <Row k="Errors al test" v="No resten (base 11.3)" />
+              <Row k="Errors al test" v="Ho decideix el tribunal: pot ser −¼" />
               <Row k="Sostre accessible del pla" v={`${SCORING.planCeiling} pts (100 + 13 + 1 + 1)`} />
               <Row k="Franja objectiu" v={`${lo}–${hi} pts`} />
             </dl>

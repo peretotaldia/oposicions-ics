@@ -1,4 +1,4 @@
-import { useEffect, type ComponentType } from 'react';
+import { Suspense, lazy, useEffect, type ComponentType } from 'react';
 import { start as startCloudSync } from './lib/cloudSync';
 import { AppShell } from './components/layout/AppShell';
 import { Toaster } from './components/ui/Toaster';
@@ -13,6 +13,9 @@ import { PlanView } from './views/PlanView';
 import { SimulatorView } from './views/SimulatorView';
 import { DataView } from './views/DataView';
 
+// Apartat independent: es baixa només quan s'obre
+const ActicView = lazy(() => import('./views/actic/ActicView'));
+
 const VIEWS: Record<Route, ComponentType> = {
   dashboard: DashboardView,
   test: TestView,
@@ -22,6 +25,7 @@ const VIEWS: Record<Route, ComponentType> = {
   plan: PlanView,
   simulator: SimulatorView,
   data: DataView,
+  actic: ActicView,
 };
 
 export default function App() {
@@ -32,7 +36,9 @@ export default function App() {
   return (
     <>
       <AppShell route={route}>
-        <View />
+        <Suspense fallback={<p className="text-slate-500 dark:text-slate-400">Carregant…</p>}>
+          <View />
+        </Suspense>
       </AppShell>
       <Toaster />
     </>

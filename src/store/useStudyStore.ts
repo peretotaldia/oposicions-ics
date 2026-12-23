@@ -13,6 +13,7 @@ import type {
   TestResultSummary,
   ThemeMode,
 } from '../types';
+import type { ActicData, ActicExamLevel, ActicExamResult } from '../types/actic';
 import { STUDY_PLAN } from '../lib/data';
 import { isActicLevel } from '../lib/scoring';
 
@@ -35,6 +36,8 @@ export interface StudyData {
   testHistory: TestResultSummary[];
   /** Respostes i autoavaluació dels supòsits pràctics. */
   caseAttempts: Record<string, CaseAttempt>;
+  /** Apartat ACTIC: progrés separat del de les oposicions. */
+  actic: ActicData;
   theme: ThemeMode;
   autoMaster: boolean;
   lastTestConfig: TestConfig;
@@ -58,6 +61,10 @@ interface StudyActions {
   toggleCaseCheck: (caseId: string, taskId: string, index: number, keyCount: number) => void;
   revealCase: (caseId: string) => void;
   resetCase: (caseId: string) => void;
+  setActicLevel: (level: ActicExamLevel) => void;
+  recordActic: (results: { id: string; fraction: number }[]) => void;
+  addActicResult: (result: ActicExamResult) => void;
+  toggleActicStep: (key: string) => void;
   setTheme: (theme: ThemeMode) => void;
   setAutoMaster: (value: boolean) => void;
   setLastTestConfig: (config: TestConfig) => void;
@@ -105,6 +112,7 @@ export function createInitialData(): StudyData {
     customFlashcards: [],
     testHistory: [],
     caseAttempts: {},
+    actic: { level: 'mitja', stats: {}, history: [], steps: {} },
     theme: 'system',
     autoMaster: true,
     lastTestConfig: {
@@ -112,7 +120,7 @@ export function createInitialData(): StudyData {
       topicIds: [],
       count: 20,
       mode: 'practica',
-      // Base 11.3: les respostes errònies no resten a l'examen oficial
+      // Les bases no fixen si els errors resten: ho decideix cada tribunal
       penalty: 0,
       source: 'tots',
       minutesPerQuestion: 1,
@@ -137,6 +145,12 @@ export function sanitizeData(partial: Partial<StudyData> | undefined | null): St
     customFlashcards: Array.isArray(partial.customFlashcards) ? partial.customFlashcards : [],
     testHistory: Array.isArray(partial.testHistory) ? partial.testHistory : [],
     caseAttempts: partial.caseAttempts && typeof partial.caseAttempts === 'object' ? partial.caseAttempts : {},
+    actic: {
+      level: partial.actic?.level === 'avancat' ? 'avancat' : 'mitja',
+      stats: partial.actic?.stats ?? {},
+      history: Array.isArray(partial.actic?.history) ? partial.actic.history : [],
+      steps: partial.actic?.steps ?? {},
+    },
   };
 }
 
@@ -165,6 +179,7 @@ export function pickData(state: StudyStore): StudyData {
     customFlashcards: state.customFlashcards,
     testHistory: state.testHistory,
     caseAttempts: state.caseAttempts,
+    actic: state.actic,
     theme: state.theme,
     autoMaster: state.autoMaster,
     lastTestConfig: state.lastTestConfig,
@@ -314,6 +329,35 @@ export const useStudyStore = create<StudyStore>()(
           const next = { ...s.caseAttempts };
           delete next[caseId];
           return { caseAttempts: next };
+        }),
+
+      setActicLevel: (level) => set((s) => ({ actic: { ...s.actic, level } })),
+
+      recordActic: (results) =>
+        set((s) => {
+          const stats = { ...s.actic.stats };
+          const now = new Date().toISOString();
+          for (const { id, fraction } of results) {
+            const prev = stats[id];
+            stats[id] = {
+              attempts: (prev?.attempts ?? 0) + 1,
+              last: fraction,
+              best: Math.max(prev?.best ?? 0, fraction),
+              lastAnswered: now,
+            };
+          }
+          return { actic: { ...s.actic, stats } };
+        }),
+
+      addActicResult: (result) =>
+        set((s) => ({ actic: { ...s.actic, history: [result, ...s.actic.history].slice(0, MAX_HISTORY) } })),
+
+      toggleActicStep: (key) =>
+        set((s) => {
+          const steps = { ...s.actic.steps };
+          if (steps[key]) delete steps[key];
+          else steps[key] = new Date().toISOString();
+          return { actic: { ...s.actic, steps } };
         }),
 
       setTheme: (theme) => set({ theme }),

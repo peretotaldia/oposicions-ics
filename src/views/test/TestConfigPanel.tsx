@@ -64,7 +64,7 @@ export function TestConfigPanel() {
     [all, config.block, config.topicIds, stats],
   );
 
-  /** Simulacre de l'exercici 1: tot el temari, mode examen i sense penalització (base 11.3). */
+  /** Simulacre de l'exercici 1: tot el temari, mode examen i sense penalització. El tribunal pot fixar que els errors restin. */
   const startMock = () =>
     startWithConfig({ block: 'tots', topicIds: [], source: 'tots', count: 100, mode: 'examen', penalty: 0, minutesPerQuestion: 1 });
 
@@ -116,7 +116,7 @@ export function TestConfigPanel() {
                   options={COUNT_OPTIONS.map((n) => ({ value: n, label: String(n) }))}
                 />
               </Field>
-              <Field label="Penalització per error" hint="A l'examen oficial les errades no resten (base 11.3): respon-les totes.">
+              <Field label="Penalització per error" hint="Ho fixa cada tribunal. En les tres categories tècniques C1 amb criteris publicats, cada error del test resta ¼.">
                 <Segmented<Penalty>
                   ariaLabel="Penalització"
                   size="sm"
